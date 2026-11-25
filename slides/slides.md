@@ -80,7 +80,7 @@ Nous allons construire pas à pas un EDS, à partir de **données synthétiques*
   <Carte titre="Données source">
     Comprendre les données hospitalières.
   </Carte>
-  <Carte titre="Transformation">
+  <Carte titre="ETL">
     Construire un ETL en Python.
   </Carte>
   <Carte titre="Consommation">

@@ -96,6 +96,43 @@ Trois notions présentes à l’identique dans tous les logiciels.
 
 ---
 surtitre: Données source
+clicks: 2
+---
+
+# Types de données
+
+<div class="deux-colonnes types-donnees">
+  <div :class="{ estompe: ![0, 1].includes($clicks) }">
+    <p class="libelle">Données structurées</p>
+    <div class="metiers">
+      <div class="metier-ligne"><span class="metier">Un tableau de données (SQL, CSV)</span></div>
+    </div>
+    <table class="exemple-tableau">
+      <thead><tr><th>IPP</th><th>Date</th><th>Examen</th><th>Valeur</th><th>Unité</th></tr></thead>
+      <tbody>
+        <tr><td>123456</td><td>23/11/2026</td><td>Hémoglobine</td><td>13.8</td><td>g/dL</td></tr>
+        <tr><td>123456</td><td>23/11/2026</td><td>Leucocytes</td><td>7.2</td><td>G/L</td></tr>
+        <tr><td>123456</td><td>23/11/2026</td><td>Plaquettes</td><td>245</td><td>G/L</td></tr>
+        <tr><td>784512</td><td>24/11/2026</td><td>Créatinine</td><td>92</td><td>µmol/L</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div :class="{ estompe: ![0, 2].includes($clicks) }">
+    <p class="libelle">Données non structurées</p>
+    <div class="metiers">
+      <div class="metier-ligne"><span class="metier">Un compte rendu médical</span></div>
+    </div>
+    <div class="exemple-cr">
+      <p>Patient de 61 ans admis aux urgences pour douleur thoracique constrictive apparue au repos, irradiant dans le bras gauche, depuis environ 2 heures.</p>
+      <p>Antécédents : HTA traitée, tabagisme sevré depuis 5 ans. Pas d’allergie connue.</p>
+      <p>ECG : sus-décalage du segment ST en territoire inférieur. Troponine élevée.</p>
+      <p>Conclusion : syndrome coronarien aigu. Transfert en cardiologie pour coronarographie.</p>
+    </div>
+  </div>
+</div>
+
+---
+surtitre: Données source
 ---
 
 # Des vocabulaires communs et standardisés

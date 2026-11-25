@@ -532,3 +532,365 @@
   font-weight: 700;
   color: var(--eds-marine-fonce);
 }
+
+/* ---------- Types de données ---------- */
+
+.types-donnees {
+  margin-top: 48px;
+}
+
+.types-donnees .metier-ligne {
+  grid-template-columns: 1fr;
+}
+
+.types-donnees > div {
+  transition: opacity 0.35s ease;
+}
+
+.types-donnees > div.estompe {
+  opacity: 0.25;
+}
+
+.types-donnees .metiers {
+  margin-top: 24px;
+}
+
+.types-donnees .exemple-tableau {
+  margin-top: 28px;
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--eds-carte);
+  border: 1px solid var(--eds-bordure);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 24px;
+}
+
+.types-donnees .exemple-tableau th,
+.types-donnees .exemple-tableau td {
+  padding: 10px 16px;
+  border: 1px solid var(--eds-bordure);
+  text-align: left;
+}
+
+.types-donnees .exemple-tableau th {
+  font-weight: 700;
+  color: var(--eds-marine-fonce);
+}
+
+.types-donnees .exemple-cr {
+  margin-top: 28px;
+  padding: 24px 28px;
+  background: var(--eds-carte);
+  border: 1px solid var(--eds-bordure);
+  border-radius: var(--eds-rayon);
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.slidev-layout .types-donnees .exemple-cr p {
+  margin: 0 0 10px;
+}
+
+.slidev-layout .types-donnees .exemple-cr p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- ETL ---------- */
+
+.cover .sous-titre-cover {
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--eds-bleu-tres-clair);
+}
+
+/* Push / Pull */
+.push-pull {
+  margin-top: 24px;
+}
+.push-pull .metiers {
+  margin-top: 8px;
+  gap: 24px;
+  font-size: 30px;
+}
+.push-pull .metier-ligne {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.push-pull .metier.pour {
+  color: var(--eds-vert);
+}
+.push-pull .metier.contre {
+  color: #b3261e;
+}
+
+/* Médaillon : sources → EDS (bronze → silver → gold) → usages */
+.medaillon {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: auto 1fr auto 250px;
+
+  gap: 28px;
+  align-items: center;
+}
+.medaillon-eds {
+  padding: 28px 32px 36px;
+  border: 1px solid var(--eds-bordure);
+  border-radius: var(--eds-rayon);
+  background: var(--eds-bleu-pale);
+}
+.couches {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.couches > .fleche {
+  align-self: center;
+}
+.couche {
+  padding: 28px 28px 32px;
+  border: 1px solid var(--eds-bordure);
+  border-radius: var(--eds-rayon);
+  background: var(--eds-carte);
+  box-shadow: var(--eds-ombre);
+  font-size: 26px;
+  line-height: 1.35;
+}
+.slidev-layout .couche p {
+  margin: 0 0 12px;
+}
+.slidev-layout .couche .couche-nom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--eds-gris);
+}
+.slidev-layout .couche .couche-titre {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--eds-marine-fonce);
+}
+.pastille {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.pastille.bronze { background: #a86b3c; }
+.pastille.silver { background: #8f99a5; }
+.pastille.gold { background: #c09a2a; }
+
+/* Transformations */
+.transformations {
+  margin-top: 16px;
+  gap: 24px;
+}
+.transformations .metier-ligne {
+  grid-template-columns: 420px 1fr;
+}
+
+/* Parquet */
+.parquet {
+  margin-top: 24px;
+  grid-template-columns: 1fr 1fr;
+}
+.parquet .metiers {
+  margin-top: 0;
+  gap: 28px;
+  font-size: 30px;
+}
+.parquet .metier-ligne {
+  grid-template-columns: 240px 1fr;
+}
+
+/* Polars et DuckDB */
+.outils {
+  margin-top: 16px;
+  gap: 48px;
+}
+.slidev-layout .outils pre.bloc-code {
+  font-size: 24px;
+}
+.outil,
+.outils .ligne {
+  transition: opacity 0.35s ease;
+}
+.outil.estompe,
+.outils .ligne.estompe {
+  opacity: 0.25;
+}
+.slidev-layout .outil-logo {
+  display: block;
+  height: 64px;
+  width: auto;
+  margin-bottom: 12px;
+}
+
+/* Arrow */
+.arrow-schema {
+  margin: 0 0 32px;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  grid-template-areas:
+    "polars g centre d duckdb"
+    ".      . bas    . ."
+    ".      . parquet . .";
+  column-gap: 32px;
+  row-gap: 4px;
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--eds-marine-fonce);
+}
+.arrow-schema .arrow-centre.bloc-plein {
+  padding: 22px 48px;
+}
+.arrow-schema .arrow-centre .bloc-titre {
+  margin: 0;
+}
+.arrow-polars { grid-area: polars; justify-self: end; }
+.arrow-g { grid-area: g; }
+.arrow-centre { grid-area: centre; }
+.arrow-d { grid-area: d; }
+.arrow-duckdb { grid-area: duckdb; justify-self: start; }
+.arrow-b { grid-area: bas; line-height: 1; }
+.arrow-parquet { grid-area: parquet; }
+.arrow-echange {
+  font-size: 64px;
+  color: var(--eds-action);
+}
+.slidev-layout .conclusion + .conclusion,
+.slidev-layout pre.arrow-code + .conclusion {
+  margin-top: 48px;
+}
+
+/* OLTP / OLAP */
+.oltp-olap {
+  margin-top: 16px;
+}
+.oltp-olap .metiers {
+  margin-top: 8px;
+  gap: 20px;
+  font-size: 30px;
+}
+.oltp-olap .metier-ligne {
+  grid-template-columns: 200px 1fr;
+}
+.oltp-olap .libelle {
+  font-size: 36px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--eds-marine-fonce);
+}
+.oltp-olap .libelle b {
+  font-size: 1.25em;
+  font-weight: 800;
+  color: var(--eds-action);
+}
+
+/* OMOP */
+.omop {
+  margin-top: 32px;
+  gap: 18px;
+}
+.omop .metier-ligne {
+  grid-template-columns: 460px 1fr;
+  align-items: center;
+}
+.omop code {
+  justify-self: start;
+}
+/* Requête sur le schéma en étoile */
+.requete-etoile {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.slidev-layout .question-naturelle {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--eds-marine-fonce);
+}
+.slidev-layout .requete-etoile pre.bloc-code {
+  padding: 28px 40px;
+  font-size: 26px;
+}
+.requete-etoile pre.bloc-code,
+.requete-etoile .ligne {
+  transition: opacity 0.35s ease;
+}
+.requete-etoile .cache {
+  opacity: 0;
+}
+
+/* Dagster */
+.dagster {
+  margin-top: 16px;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+}
+.slidev-layout .dagster pre.bloc-code {
+  font-size: 24px;
+}
+.dagster .metiers {
+  margin-top: 0;
+  gap: 32px;
+}
+.dagster .metier-ligne {
+  grid-template-columns: 1fr;
+}
+.medaillon .flux-case {
+  padding: 22px 24px;
+  white-space: nowrap;
+}
+
+.slidev-layout .bleu {
+  font-weight: 700;
+  color: var(--eds-action);
+}
+
+.medaillon .source-donnees {
+  white-space: normal;
+  text-align: center;
+}
+
+/* Origine et Usages : libellés alignés en haut, sur celui de l’EDS ; cases centrées dessous. */
+.medaillon > .flux-colonne {
+  align-self: stretch;
+  padding-top: 29px;
+}
+.medaillon > .flux-colonne > .flux-case:nth-child(2) {
+  margin-top: auto;
+}
+.medaillon > .flux-colonne > .flux-case:last-child {
+  margin-bottom: auto;
+}
+
+.medaillon .source-donnees .mode {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+  color: var(--eds-gris);
+}
+
+/* Origine : une flèche par source. */
+.source-ligne {
+  display: grid;
+  grid-template-columns: 220px auto;
+  gap: 28px;
+  align-items: center;
+}
+.medaillon > .flux-colonne > .source-ligne:nth-child(2) {
+  margin-top: auto;
+}
+.medaillon > .flux-colonne > .source-ligne:last-child {
+  margin-bottom: auto;
+}
