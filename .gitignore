@@ -1,0 +1,30 @@
+# Dépendances
+node_modules/
+
+# Build Slidev
+dist/
+.vite-inspect/
+.remote-assets/
+components.d.ts
+
+# Exports (slidev export)
+*.pdf
+*.pptx
+slides-export*/
+
+# Déploiement local
+.netlify/
+.vercel/
+
+# Fichiers locaux / secrets
+*.local
+.env
+.env.*
+.claude/settings.local.json
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
