@@ -34,6 +34,13 @@ Les principaux packages utilisés pendant le workshop sont :
 - `polars>=2.2.0`
 - `pyarrow>=26.0.1`
 
+Pendant le workshop, vous devrez explorer des bases de données DuckDB et
+SQLite. Utilisez le client de votre choix ; nous conseillons :
+
+- [DBeaver](https://dbeaver.io/) (DuckDB et SQLite) ;
+- [Harlequin](https://harlequin.sh/) (DuckDB) ;
+- [DB Browser for SQLite](https://sqlitebrowser.org/) (SQLite).
+
 ## Installation
 
 Clonez le dépôt :
