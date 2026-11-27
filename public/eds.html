@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Quizard">
+<title>Entrepôts de données de santé</title>
+<style>/* CHU Brest identity, quiet: navy band, sky accent, red dot; white surfaces and bluish hairlines. */
+:root {
+  --page: #ffffff;
+  --band: #17456f;
+  --on-band: #ffffff;
+  --band-line: rgba(255, 255, 255, 0.35);
+  --band-fill: rgba(255, 255, 255, 0.08);
+  --band-hover: rgba(255, 255, 255, 0.15);
+  --band-track: rgba(255, 255, 255, 0.18);
+  --band-answered-hover: #d9ecf8;
+  --line: #d5dde6;
+  --tint: #eef6fc;
+  --text: #0f2438;
+  --muted: #4a5d70;
+  --primary: #17456f;
+  --on-primary: #ffffff;
+  --link: #17456f;
+  --action: #5bc5f2;
+  --btn: #17456f;
+  --on-btn: #ffffff;
+  --logo: #17456f;
+  --logo-dot: #5bc5f2;
+  --toast: #17456f;
+  --on-toast: #ffffff;
+  --scrim: rgba(15, 36, 56, 0.5);
+  --danger: #bd1622;
+  --on-danger: #ffffff;
+  --dialog: #ffffff;
+  --focus: #17456f;
+  --code-bg: #0f2438;
+  --code-inline: rgba(15, 36, 56, 0.07);
+  --code-border: #0f2438;
+  --code-text: #e6eef6;
+  --code-keyword: #7cd0f5;
+  --code-string: #f2c38b;
+  --code-number: #f5a3c7;
+  --code-comment: #8da2b8;
+  --code-name: #a5e3a0;
+  --code-builtin: #c7b5f5;
+  --display: "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --body: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", "Fira Code", "Source Code Pro",
+    "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 6px;
+  --pad-x: 40px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --page: #0f2438;
+  --line: #2b4a68;
+  --tint: rgba(124, 208, 245, 0.1);
+  --text: #ffffff;
+  --muted: #a9bccf;
+  --primary: #7cd0f5;
+  --on-primary: #0f2438;
+  --link: #bfe7fa;
+  --btn: #7cd0f5;
+  --on-btn: #0f2438;
+  --logo: #ffffff;
+  --toast: #2a5f8f;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --danger: #ff8f94;
+  --on-danger: #0f2438;
+  --dialog: #15314c;
+  --focus: #7cd0f5;
+  --code-bg: #08182a;
+  --code-inline: rgba(255, 255, 255, 0.1);
+  --code-border: #2b4a68;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html, body { margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.6 var(--body);
+}
+
+button, select, input { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.band :focus-visible { outline-color: var(--on-band); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.icon {
+  width: 20px; height: 20px; flex: none; fill: none; stroke: var(--primary);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Header */
+.topbar { position: relative; z-index: 5; background: var(--page); }
+.topbar__inner, .band__inner, .main, .footer__inner {
+  width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: var(--pad-x);
+}
+.topbar__inner { height: 72px; display: flex; align-items: center; gap: 16px; }
+.logo {
+  flex: none; margin-right: auto;
+  font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1;
+  letter-spacing: -0.02em; color: var(--logo);
+}
+.logo__dot { color: var(--logo-dot); }
+.actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.action {
+  height: 40px; min-width: 40px; padding: 0 12px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; border-radius: var(--radius); background: transparent; cursor: pointer;
+  color: var(--muted); font-size: 15px; font-weight: 600;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.action:hover, .action[aria-pressed="true"] { background: var(--tint); color: var(--text); }
+.icon-sun, [data-theme="dark"] .icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: block; }
+
+/* Band */
+.band { background: var(--band); color: var(--on-band); }
+.band__inner {
+  padding-block: 32px 24px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px;
+}
+.band__head { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.band__title {
+  margin: 0; font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.15;
+  letter-spacing: -0.01em; overflow-wrap: anywhere;
+}
+.session { position: relative; display: inline-flex; align-self: flex-start; max-width: 100%; }
+.session-select {
+  appearance: none; -webkit-appearance: none;
+  height: 40px; max-width: 100%; padding: 0 40px 0 12px; cursor: pointer;
+  border: 1px solid var(--band-line); border-radius: var(--radius);
+  background: var(--band-fill); color: var(--on-band);
+  font-family: var(--display); font-size: 17px; font-weight: 600;
+  text-overflow: ellipsis;
+}
+.session-select:hover { border-color: var(--on-band); }
+.session-select option { color: var(--text); background: var(--page); }
+.session__chevron {
+  position: absolute; right: 12px; top: 11px; width: 18px; height: 18px; pointer-events: none;
+  fill: none; stroke: var(--on-band); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.dots-nav { display: flex; align-items: center; min-width: 0; }
+.dots { display: flex; align-items: center; gap: 4px; }
+/* Same 44px footprint as a .dot: page.js sizes the window from it. */
+.dots-nav__arrow {
+  width: 44px; height: 44px; padding: 0; flex: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: transparent;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+.dots-nav__arrow[hidden] { display: none; }
+.dots-nav__arrow .icon { stroke: var(--on-band); stroke-width: 2.2; }
+.dots-nav__arrow:hover { background: var(--band-hover); }
+.dots-nav__arrow[aria-disabled="true"] { opacity: 0.35; cursor: default; background: transparent; }
+.dot {
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.dot__circle {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--on-band); background: transparent; color: var(--on-band);
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+.dot:hover .dot__circle { background: var(--band-hover); }
+.dot--answered .dot__circle { background: var(--on-band); color: var(--band); }
+.dot--answered:hover .dot__circle { background: var(--band-answered-hover); border-color: var(--band-answered-hover); }
+.dot[aria-current="step"] .dot__circle {
+  box-shadow: 0 0 0 3px var(--band), 0 0 0 5px var(--action);
+}
+.progress {
+  display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.progress__track { display: block; height: 4px; background: var(--band-track); }
+.progress__fill { display: block; height: 100%; width: 0; background: var(--action); transition: width 200ms ease; }
+
+/* Main */
+.main {
+  flex: 1 0 auto; padding-block: 40px 0; display: flex; flex-direction: column; gap: 32px;
+}
+.question {
+  flex: 1 0 auto; display: flex; flex-wrap: wrap; gap: 64px;
+  align-items: flex-start; align-content: flex-start;
+}
+.question__prompt, .question__answer {
+  flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column;
+}
+.question__prompt { gap: 12px; }
+.question__meta { margin: 0; }
+.question__type { font-size: 14px; font-weight: 600; color: var(--muted); }
+.statement {
+  font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1.25;
+  letter-spacing: -0.01em; overflow-wrap: anywhere; text-wrap: pretty;
+}
+.statement > :first-child { margin-top: 0; }
+.statement > :last-child { margin-bottom: 0; }
+.statement p { margin: 0 0 16px; }
+.statement code, .summary__text code, .option code, .dialog__body code {
+  font-family: var(--mono); font-size: 0.85em; font-weight: inherit; letter-spacing: 0;
+  background: var(--code-inline); padding: 0.15em 0.4em; border-radius: 4px;
+}
+.statement pre {
+  margin: 0 0 16px; padding: 16px 20px; border-radius: var(--radius); max-width: 100%; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-text); border: 1px solid var(--code-border);
+  font-family: var(--mono); font-weight: 400; font-size: 16px; line-height: 1.5; letter-spacing: 0;
+}
+.statement pre code { background: none; padding: 0; border-radius: 0; font-size: inherit; color: inherit; }
+
+/* Syntax colours (Pygments classes), tuned for the dark code background */
+.statement pre .k, .statement pre .kc, .statement pre .kd, .statement pre .kn,
+.statement pre .kp, .statement pre .kr, .statement pre .kt, .statement pre .ow { color: var(--code-keyword); }
+.statement pre .s, .statement pre .s1, .statement pre .s2, .statement pre .sa, .statement pre .sb,
+.statement pre .sc, .statement pre .sd, .statement pre .se, .statement pre .sh, .statement pre .si,
+.statement pre .sr, .statement pre .ss, .statement pre .sx, .statement pre .dl { color: var(--code-string); }
+.statement pre .m, .statement pre .mb, .statement pre .mf, .statement pre .mh, .statement pre .mi,
+.statement pre .mo, .statement pre .il { color: var(--code-number); }
+.statement pre .c, .statement pre .c1, .statement pre .ch, .statement pre .cm, .statement pre .cp,
+.statement pre .cpf, .statement pre .cs { color: var(--code-comment); font-style: italic; }
+.statement pre .nf, .statement pre .fm, .statement pre .nc { color: var(--code-name); }
+.statement pre .nb, .statement pre .bp, .statement pre .nd { color: var(--code-builtin); }
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px;
+  padding: 12px 18px 12px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--text);
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.option:hover { border-color: var(--primary); }
+.option:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.option[aria-checked="true"],
+.option[aria-pressed="true"] {
+  border-color: var(--primary); background: var(--tint); box-shadow: 0 0 0 1px var(--primary);
+}
+.option__letter {
+  flex: none; width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-weight: 600; font-size: 15px;
+}
+.option[aria-checked="true"] .option__letter,
+.option[aria-pressed="true"] .option__letter { color: var(--primary); }
+.option__text { flex: 1 1 auto; min-width: 0; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
+.option__mark {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.option:hover .option__mark { border-color: var(--primary); }
+.option--multiple .option__mark { border-radius: 5px; }
+.option[aria-checked="true"] .option__mark,
+.option[aria-pressed="true"] .option__mark { border-color: var(--primary); background: var(--primary); }
+.option[aria-checked="true"] .option__mark::after {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--on-primary);
+}
+.option[aria-pressed="true"] .option__mark::after {
+  content: ""; width: 5px; height: 10px; margin-top: -2px;
+  border: solid var(--on-primary); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+
+.answer-input, .field input {
+  width: 100%; min-width: 0;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); color: var(--text);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.answer-input { min-height: 60px; padding: 12px 16px; font-size: 22px; }
+.answer-input:hover, .field input:hover { border-color: var(--primary); }
+.answer-input:focus-visible, .field input:focus-visible {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary);
+}
+.answer-input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.number-input { font-variant-numeric: tabular-nums; }
+.number-error { margin: 8px 0 0; color: var(--danger); font-weight: 600; }
+
+/* Buttons */
+.button {
+  height: 46px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--radius); cursor: pointer; font-size: 16px; font-weight: 600;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+.button:disabled { opacity: 0.35; cursor: not-allowed; }
+.button--ghost { border: 1.5px solid var(--primary); background: transparent; color: var(--link); }
+.button--ghost:not(:disabled):hover { background: var(--tint); }
+.button--primary { border: 0; background: var(--btn); color: var(--on-btn); }
+.button--primary:not(:disabled):hover { opacity: 0.9; }
+.button--danger { border: 0; background: var(--danger); color: var(--on-danger); }
+
+/* The pager stays at the same place whatever the question's height. */
+.pager {
+  position: sticky; bottom: 0; z-index: 4;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding-block: 16px 20px; background: var(--page); border-top: 1px solid var(--line);
+}
+.pager .button { min-width: 180px; }
+
+/* Summary */
+.summary {
+  flex: 1 0 auto; width: 100%; max-width: 760px; margin: 0 auto 48px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.summary:focus { outline: none; }
+.summary__head {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+}
+.summary__icon { width: 32px; height: 32px; stroke-width: 1.5; }
+.summary__icon--done, .summary--complete .summary__icon--pending { display: none; }
+.summary--complete .summary__icon--done { display: block; }
+.summary__title {
+  margin: 0; font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.15;
+  letter-spacing: -0.01em; color: var(--text);
+}
+.summary__rule { width: 48px; height: 3px; background: var(--action); }
+.summary__text { margin: 0; line-height: 1.7; max-width: 60ch; color: var(--muted); }
+.export-card {
+  display: flex; flex-direction: column; gap: 20px; padding: 24px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint);
+}
+.export-card .field input { background: var(--page); }
+.identity { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 600; font-size: 14px; color: var(--text); }
+.field input { height: 46px; padding: 0 14px; }
+.summary__sessions { display: flex; flex-direction: column; gap: 28px; }
+.summary-session { display: flex; flex-direction: column; gap: 10px; }
+.summary-session__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.summary-session__head h2 {
+  margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+  font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--text);
+}
+.summary-session__sep { width: 4px; height: 4px; border-radius: 50%; background: var(--action); }
+.summary-session__count { flex: none; font-size: 14px; color: var(--muted); }
+.summary-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.summary-row {
+  width: 100%; min-height: 54px; display: flex; align-items: center; gap: 16px;
+  padding: 10px 16px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: transparent; color: var(--text); text-align: left; cursor: pointer;
+  transition: border-color 120ms ease;
+}
+.summary-row:hover { border-color: var(--primary); }
+.summary-row__number {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--line); color: var(--muted);
+  font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.summary-row__number--answered { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.summary-row__text {
+  flex: 1 1 auto; min-width: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.summary-row__arrow { flex: none; color: var(--primary); }
+.summary__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.summary__hint { margin: -8px 0 0; font-size: 14px; color: var(--muted); }
+
+/* Footer */
+.footer { border-top: 1px solid var(--line); }
+.footer__inner { padding-block: 18px; font-size: 13px; line-height: 20px; color: var(--muted); }
+
+/* Toast */
+.toast {
+  position: fixed; z-index: 15; left: 50%; bottom: 100px; transform: translateX(-50%);
+  max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px;
+  padding: 12px 18px; border-radius: var(--radius); background: var(--toast); color: var(--on-toast);
+  font-size: 15px; font-weight: 600; overflow-wrap: anywhere;
+  box-shadow: 0 8px 24px rgba(15, 36, 56, 0.2);
+}
+.toast svg {
+  width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Dialogs */
+.dialog {
+  width: min(440px, calc(100% - 40px)); padding: 28px; margin: auto;
+  border: 0; border-radius: 10px; background: var(--dialog); color: var(--text);
+  box-shadow: 0 16px 40px rgba(15, 36, 56, 0.25);
+}
+.dialog[open] { display: flex; flex-direction: column; gap: 12px; }
+.dialog::backdrop { background: var(--scrim); }
+.dialog__title {
+  margin: 0; font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.25;
+  color: var(--text);
+}
+.dialog__text { margin: 0; line-height: 1.7; color: var(--muted); }
+.dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.dialog__actions .button { height: 44px; padding: 0 20px; }
+.dialog--help { width: min(600px, calc(100% - 40px)); max-height: calc(100% - 40px); }
+.dialog__body { overflow-y: auto; line-height: 1.7; color: var(--muted); max-width: 80ch; }
+.dialog__body > :first-child { margin-top: 0; }
+.dialog__body > :last-child { margin-bottom: 0; }
+.dialog__body strong { color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Phone width */
+@media (max-width: 720px) {
+  :root { --pad-x: 16px; }
+  .topbar__inner { height: 60px; }
+  .logo { font-size: 22px; }
+  .actions { gap: 0; }
+  .action { padding: 0; }
+  .action__label { display: none; }
+  .band__inner { padding-block: 14px 12px; gap: 10px 40px; }
+  .band__head { gap: 8px; }
+  .band__title { font-size: 20px; }
+  .session-select { font-size: 15px; }
+  .dots { gap: 0; }
+  .main { padding-block: 20px 0; gap: 24px; }
+  .question { gap: 20px; }
+  .statement { font-size: 22px; }
+  .summary__title { font-size: 26px; }
+  .identity { grid-template-columns: minmax(0, 1fr); }
+  .export-card { padding: 16px; }
+  .summary__actions { flex-direction: column; }
+  .pager { padding-block: 12px; }
+  .pager .button { min-width: 0; }
+  .pager .button, .dialog__actions .button { flex: 1; }
+  .toast { bottom: 84px; }
+}
+</style>
+<script type="application/json" id="quiz-data">{"fingerprint": "7e0283ea12c7d79dffe5234444fa94dea7c6faf92ce11778995a1922606e3d06", "title": "Entrepôts de données de santé", "slug": "entrepots-de-donnees-de-sante", "author": "Sacha Schutz", "description_html": "\u003cp\u003eCe quiz porte sur les \u003cstrong\u003eentrepôts de données de santé\u003c/strong\u003e (EDS) : réglementation,\ndonnées sources, architecture et exploitation.\u003c/p\u003e\n\u003cul\u003e\n\u003cli\u003eCe quiz est entièrement statique : \u003cstrong\u003eaucune donnée n'est envoyée à un serveur\u003c/strong\u003e.\nVos réponses sont enregistrées uniquement dans votre navigateur, au fur et à mesure.\u003c/li\u003e\n\u003cli\u003eUne fois terminé, ouvrez le \u003cstrong\u003eRésumé\u003c/strong\u003e, saisissez votre nom et votre prénom,\npuis cliquez sur \u003cstrong\u003eExporter\u003c/strong\u003e et transmettez le fichier obtenu par e-mail à votre enseignant.\u003c/li\u003e\n\u003c/ul\u003e\n", "sessions": [{"title": "Réglementation", "questions": [{"type": "single", "text_html": "\u003cp\u003eQuelle autorité française encadre la mise en œuvre des EDS ?\u003c/p\u003e\n", "summary": "Quelle autorité française encadre la mise en œuvre des EDS ?", "options": [{"text": "La HAS", "html": "La HAS"}, {"text": "La CNIL", "html": "La CNIL"}, {"text": "L'ANSM", "html": "L'ANSM"}, {"text": "L'ARS", "html": "L'ARS"}]}, {"type": "single", "text_html": "\u003cp\u003eDepuis le référentiel de la CNIL de 2021, un EDS conforme à ce référentiel peut être mis en œuvre :\u003c/p\u003e\n", "summary": "Depuis le référentiel de la CNIL de 2021, un EDS conforme à ce référentiel peut être mis en œuvre :", "options": [{"text": "Après une déclaration de conformité", "html": "Après une déclaration de conformité"}, {"text": "Après accord explicite de tous les patients", "html": "Après accord explicite de tous les patients"}, {"text": "Sans aucune formalité", "html": "Sans aucune formalité"}, {"text": "Après vote du Parlement", "html": "Après vote du Parlement"}]}, {"type": "multiple", "text_html": "\u003cp\u003eQuelles finalités d'un EDS sont autorisées ?\u003c/p\u003e\n", "summary": "Quelles finalités d'un EDS sont autorisées ?", "options": [{"text": "Recherche sur l'effet indésirable d'un médicament", "html": "Recherche sur l'effet indésirable d'un médicament"}, {"text": "Surveillance épidémique", "html": "Surveillance épidémique"}, {"text": "Sélection de patients pour une étude", "html": "Sélection de patients pour une étude"}, {"text": "Optimiser le codage des diagnostics et des actes", "html": "Optimiser le codage des diagnostics et des actes"}]}, {"type": "multiple", "text_html": "\u003cp\u003eConcernant les droits du patient, lesquelles de ces affirmations sont vraies ?\u003c/p\u003e\n", "summary": "Concernant les droits du patient, lesquelles de ces affirmations sont vraies ?", "options": [{"text": "Le patient a le droit de s'opposer à l'utilisation de ses données pour une étude", "html": "Le patient a le droit de s'opposer à l'utilisation de ses données pour une étude"}, {"text": "Le patient doit être informé de l'utilisation de ses données dans l'EDS", "html": "Le patient doit être informé de l'utilisation de ses données dans l'EDS"}, {"text": "S'il est impossible de contacter le patient, l'information via le portail de transparence de l'établissement peut suffire", "html": "S'il est impossible de contacter le patient, l'information via le portail de transparence de l'établissement peut suffire"}, {"text": "L'EDS ne contient aucune donnée identifiante des patients", "html": "L'EDS ne contient aucune donnée identifiante des patients"}]}, {"type": "number", "text_html": "\u003cp\u003eQuelle est la durée de conservation des données patients, en années ?\u003c/p\u003e\n", "summary": "Quelle est la durée de conservation des données patients, en années ?"}]}]}</script>
+<script>
+(function () {
+  // Set the theme before the first paint; page.js keeps it up to date afterwards.
+  var theme = null;
+  try {
+    var quiz = JSON.parse(document.getElementById("quiz-data").textContent);
+    var saved = JSON.parse(window.localStorage.getItem("quizard:" + quiz.fingerprint));
+    if (saved && (saved.theme === "dark" || saved.theme === "light")) theme = saved.theme;
+  } catch (e) {
+  }
+  if (!theme) {
+    var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    theme = dark ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar__inner">
+    <span class="logo">Quizard<span class="logo__dot">.</span></span>
+    <nav class="actions" aria-label="Actions">
+      <button type="button" class="action" id="help-open" aria-label="Consignes du quiz" aria-haspopup="dialog" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.3-2.4 3.8"/><path d="M12 17h.01"/></svg>
+        <span class="action__label">Consignes</span>
+      </button>
+      <button type="button" class="action" id="summary-toggle" aria-label="Résumé" aria-pressed="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+        <span class="action__label" id="summary-label">Résumé</span>
+      </button>
+      <button type="button" class="action" id="reset-open" aria-label="Réinitialiser le quiz" aria-haspopup="dialog">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="action__label">Réinitialiser</span>
+      </button>
+      <button type="button" class="action" id="export-header" aria-label="Exporter mes réponses en JSON">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span class="action__label">Exporter</span>
+      </button>
+      <button type="button" class="action" id="theme-toggle" aria-label="Passer en mode sombre">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="action__label" id="theme-label">Mode sombre</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<section class="band">
+  <div class="band__inner">
+    <div class="band__head">
+      <h1 class="band__title" id="quiz-title">Entrepôts de données de santé</h1>
+      <div class="session" id="session">
+        <label class="visually-hidden" for="session-select">Choisir une partie</label>
+        <select id="session-select" class="session-select"></select>
+        <svg class="session__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+    <div class="dots-nav">
+      <button type="button" class="dots-nav__arrow" id="dots-prev" aria-label="Numéros précédents" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="dots" id="dots" role="group" aria-label="Questions de la partie"></div>
+      <button type="button" class="dots-nav__arrow" id="dots-next" aria-label="Numéros suivants" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <button type="button" class="progress" id="progress-button">
+    <span class="progress__track" id="progress" role="progressbar" aria-label="Progression totale" aria-valuemin="0">
+      <span class="progress__fill" id="progress-fill"></span>
+    </span>
+  </button>
+</section>
+
+<main class="main" id="main">
+  <article class="question" id="question-view">
+    <section class="question__prompt" aria-labelledby="statement">
+      <p class="question__meta"><span class="visually-hidden" id="question-number"></span><span class="question__type" id="question-type"></span></p>
+      <div class="statement" id="statement"></div>
+    </section>
+    <section class="question__answer" aria-label="Propositions">
+      <div class="options" id="options" role="radiogroup" aria-labelledby="question-number"></div>
+    </section>
+  </article>
+
+  <section class="summary" id="summary-view" hidden tabindex="-1" aria-labelledby="summary-title">
+    <div class="summary__head">
+      <svg class="icon summary__icon summary__icon--done" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+      <svg class="icon summary__icon summary__icon--pending" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+      <h1 class="summary__title" id="summary-title"></h1>
+      <div class="summary__rule" aria-hidden="true"></div>
+      <p class="summary__text">
+        Renseignez votre nom et votre prénom, exportez vos réponses, puis envoyez le fichier
+        obtenu à votre enseignant(e). Une question sans réponse ne rapporte aucun point.
+      </p>
+    </div>
+    <div class="export-card">
+      <div class="identity">
+        <div class="field">
+          <label for="last-name">Nom</label>
+          <input id="last-name" type="text" autocomplete="family-name" aria-describedby="export-hint">
+        </div>
+        <div class="field">
+          <label for="first-name">Prénom</label>
+          <input id="first-name" type="text" autocomplete="given-name" aria-describedby="export-hint">
+        </div>
+      </div>
+      <div class="summary__actions">
+        <button type="button" class="button button--primary" id="export"><span>Exporter mes réponses</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="button button--ghost" id="review">Revoir les questions</button>
+      </div>
+      <p class="summary__hint" id="export-hint">Renseignez votre nom et votre prénom pour exporter vos réponses.</p>
+    </div>
+    <div class="summary__sessions" id="summary-sessions"></div>
+  </section>
+
+  <nav class="pager" id="pager" aria-label="Navigation entre les questions">
+    <button type="button" class="button button--ghost" id="prev"><span aria-hidden="true">←</span><span>Précédent</span></button>
+    <button type="button" class="button button--primary" id="next"><span id="next-label">Suivant</span><span aria-hidden="true">→</span></button>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">Généré avec Quizard · Vos réponses restent dans ce navigateur</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toast-text"></span>
+</div>
+
+<dialog class="dialog dialog--help" id="help-dialog" aria-labelledby="help-title">
+  <h2 class="dialog__title" id="help-title">Consignes du quiz</h2>
+  <div class="dialog__body" id="description-body"></div>
+  <div class="dialog__actions">
+    <button type="button" class="button button--primary" id="help-close" autofocus>Fermer</button>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-text">
+  <h2 class="dialog__title" id="reset-title">Réinitialiser le quiz ?</h2>
+  <p class="dialog__text" id="reset-text">
+    Toutes vos réponses enregistrées dans ce navigateur seront effacées, ainsi que votre nom.
+    Exportez-les d’abord si vous souhaitez les conserver.
+  </p>
+  <div class="dialog__actions">
+    <button type="button" class="button button--ghost" id="reset-cancel" autofocus>Annuler</button>
+    <button type="button" class="button button--danger" id="reset-confirm">Tout effacer</button>
+  </div>
+</dialog>
+
+<script>(function () {
+  "use strict";
+
+  var quiz = JSON.parse(document.getElementById("quiz-data").textContent);
+  var storageKey = "quizard:" + quiz.fingerprint;
+  var TYPE_LABELS = {
+    single: "Une seule réponse",
+    multiple: "Plusieurs réponses possibles",
+    number: "Réponse numérique",
+    text: "Réponse libre"
+  };
+  // Same grammar as `quizard validate`: a `,` or a `.` as decimal separator.
+  var NUMBER = /^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?$/;
+  var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    select: $("session-select"),
+    dots: $("dots"),
+    dotsPrev: $("dots-prev"),
+    dotsNext: $("dots-next"),
+    progress: $("progress"),
+    progressFill: $("progress-fill"),
+    progressButton: $("progress-button"),
+    descriptionBody: $("description-body"),
+    helpOpen: $("help-open"),
+    helpDialog: $("help-dialog"),
+    helpClose: $("help-close"),
+    questionView: $("question-view"),
+    questionNumber: $("question-number"),
+    questionType: $("question-type"),
+    statement: $("statement"),
+    options: $("options"),
+    summaryView: $("summary-view"),
+    summaryTitle: $("summary-title"),
+    summarySessions: $("summary-sessions"),
+    summaryToggle: $("summary-toggle"),
+    summaryLabel: $("summary-label"),
+    lastName: $("last-name"),
+    firstName: $("first-name"),
+    review: $("review"),
+    exportButton: $("export"),
+    exportHeader: $("export-header"),
+    exportHint: $("export-hint"),
+    toast: $("toast"),
+    toastText: $("toast-text"),
+    pager: $("pager"),
+    prev: $("prev"),
+    next: $("next"),
+    nextLabel: $("next-label"),
+    themeToggle: $("theme-toggle"),
+    themeLabel: $("theme-label"),
+    resetOpen: $("reset-open"),
+    resetDialog: $("reset-dialog"),
+    resetCancel: $("reset-cancel"),
+    resetConfirm: $("reset-confirm")
+  };
+  var darkQuery = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)")
+    : { matches: false };
+
+  var state = restore() || freshState();
+  var summaryOpen = false;
+  // Sliding window over the session's question numbers: first number shown,
+  // and the position/size it was last centred for.
+  var dotsStart = 0;
+  var dotsCentredFor = null;
+  var DOT_WIDTH = 44; // .dot and .dots-nav__arrow width in page.css
+  var toastTimer = null;
+
+  // ---- State -------------------------------------------------------------
+
+  function freshState() {
+    return {
+      answers: quiz.sessions.map(function (s) {
+        return s.questions.map(unanswered);
+      }),
+      position: { session: 0, question: 0 },
+      names: { last: "", first: "" },
+      theme: null
+    };
+  }
+
+  function restore() {
+    var saved;
+    try {
+      saved = JSON.parse(window.localStorage.getItem(storageKey));
+    } catch (e) {
+      return null;
+    }
+    if (!saved || !Array.isArray(saved.answers) || !saved.position) return null;
+    var fresh = freshState();
+    if (saved.theme === "light" || saved.theme === "dark") fresh.theme = saved.theme;
+    quiz.sessions.forEach(function (session, s) {
+      var savedSession = saved.answers[s];
+      if (!Array.isArray(savedSession)) return;
+      session.questions.forEach(function (question, q) {
+        var value = savedSession[q];
+        if (question.type === "number") {
+          if (typeof value === "number" && isFinite(value)) fresh.answers[s][q] = value;
+          return;
+        }
+        if (question.type === "text") {
+          if (typeof value === "string") fresh.answers[s][q] = textAnswer(value);
+          return;
+        }
+        var known = function (text) {
+          return question.options.some(function (o) { return o.text === text; });
+        };
+        if (question.type === "multiple") {
+          if (!Array.isArray(value)) return;
+          fresh.answers[s][q] = question.options
+            .map(function (o) { return o.text; })
+            .filter(function (text) { return value.indexOf(text) !== -1; });
+        } else if (known(value)) {
+          fresh.answers[s][q] = value;
+        }
+      });
+    });
+    var s = saved.position.session, q = saved.position.question;
+    if (isIndex(s, quiz.sessions.length) && isIndex(q, quiz.sessions[s].questions.length)) {
+      fresh.position = { session: s, question: q };
+    }
+    if (saved.names) {
+      if (typeof saved.names.last === "string") fresh.names.last = saved.names.last;
+      if (typeof saved.names.first === "string") fresh.names.first = saved.names.first;
+    }
+    return fresh;
+  }
+
+  // A single-choice answer is an Option text or null; a multiple-choice one is a
+  // list of Option texts, empty while unanswered; a numeric one is a number or null;
+  // a free-text one is the text typed, or null while blank.
+  function unanswered(question) {
+    return question.type === "multiple" ? [] : null;
+  }
+
+  function isAnswered(value) {
+    return Array.isArray(value) ? value.length > 0 : value !== null;
+  }
+
+  function isIndex(value, length) {
+    return Number.isInteger(value) && value >= 0 && value < length;
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(state));
+    } catch (e) {
+      // Storage may be unavailable (private mode, file:// restrictions): keep going in memory.
+    }
+  }
+
+  function answeredCount() {
+    return state.answers.reduce(function (n, _, s) { return n + sessionAnsweredCount(s); }, 0);
+  }
+
+  function sessionAnsweredCount(s) {
+    return state.answers[s].filter(isAnswered).length;
+  }
+
+  function firstUnanswered() {
+    for (var s = 0; s < state.answers.length; s += 1) {
+      for (var q = 0; q < state.answers[s].length; q += 1) {
+        if (!isAnswered(state.answers[s][q])) return { session: s, question: q };
+      }
+    }
+    return null;
+  }
+
+  function namesComplete() {
+    return state.names.last.trim() !== "" && state.names.first.trim() !== "";
+  }
+
+  function totalCount() {
+    return quiz.sessions.reduce(function (n, s) { return n + s.questions.length; }, 0);
+  }
+
+  // ---- Actions -----------------------------------------------------------
+
+  function goTo(session, question, focusTarget) {
+    summaryOpen = false;
+    state.position = { session: session, question: question };
+    save();
+    render();
+    if (focusTarget) focusTarget();
+  }
+
+  function choose(optionText) {
+    var p = state.position;
+    var question = quiz.sessions[p.session].questions[p.question];
+    if (question.type === "multiple") {
+      // Toggle, keeping the Options' order so the Submission reads naturally.
+      var picked = state.answers[p.session][p.question];
+      var on = picked.indexOf(optionText) === -1;
+      state.answers[p.session][p.question] = question.options
+        .map(function (o) { return o.text; })
+        .filter(function (text) {
+          return text === optionText ? on : picked.indexOf(text) !== -1;
+        });
+    } else {
+      state.answers[p.session][p.question] = optionText;
+    }
+    save();
+    render();
+  }
+
+  function isLastOfSession() {
+    var p = state.position;
+    return p.question === quiz.sessions[p.session].questions.length - 1;
+  }
+
+  function isLastSession() {
+    return state.position.session === quiz.sessions.length - 1;
+  }
+
+  // A number typed by the Student, or null when the text is not a number.
+  function parseNumber(text) {
+    if (!NUMBER.test(text)) return null;
+    var number = Number(text.replace(",", "."));
+    return isFinite(number) ? number : null;
+  }
+
+  function formatNumber(value) {
+    return value === null ? "" : String(value).replace(".", ",");
+  }
+
+  // Typing must not re-render the input (it would lose focus): refresh only
+  // what shows whether the Question is answered.
+  function onNumberInput(input, error) {
+    var p = state.position;
+    var text = input.value.trim();
+    var number = parseNumber(text);
+    var invalid = text !== "" && number === null;
+    state.answers[p.session][p.question] = number;
+    error.hidden = !invalid;
+    input.setAttribute("aria-invalid", invalid ? "true" : "false");
+    save();
+    renderDots();
+    renderProgress();
+  }
+
+  // A free-text answer as typed, or null when blank.
+  function textAnswer(text) {
+    return text.trim() === "" ? null : text;
+  }
+
+  function onTextInput(input) {
+    var p = state.position;
+    state.answers[p.session][p.question] = textAnswer(input.value);
+    save();
+    renderDots();
+    renderProgress();
+  }
+
+  function focusFirstOption() {
+    var first = el.options.querySelector(".option, .answer-input");
+    if (first) first.focus();
+  }
+
+  el.prev.addEventListener("click", function () {
+    var p = state.position;
+    if (p.question > 0) return goTo(p.session, p.question - 1);
+    if (p.session > 0) goTo(p.session - 1, quiz.sessions[p.session - 1].questions.length - 1);
+  });
+
+  el.next.addEventListener("click", function () {
+    var p = state.position;
+    if (!isLastOfSession()) return goTo(p.session, p.question + 1);
+    if (!isLastSession()) return goTo(p.session + 1, 0, focusFirstOption);
+    openSummary();
+  });
+
+  function openSummary(focusTarget) {
+    summaryOpen = true;
+    render();
+    (focusTarget || el.summaryView).focus();
+  }
+
+  function closeSummary() {
+    goTo(state.position.session, state.position.question, focusFirstOption);
+  }
+
+  function toggleSummary() {
+    if (summaryOpen) closeSummary();
+    else openSummary();
+  }
+
+  el.summaryToggle.addEventListener("click", toggleSummary);
+  el.progressButton.addEventListener("click", toggleSummary);
+
+  el.review.addEventListener("click", function () {
+    var target = firstUnanswered() || { session: 0, question: 0 };
+    goTo(target.session, target.question, focusFirstOption);
+  });
+
+  function onNameInput() {
+    state.names.last = el.lastName.value;
+    state.names.first = el.firstName.value;
+    save();
+    renderExportState();
+  }
+
+  el.lastName.addEventListener("input", onNameInput);
+  el.firstName.addEventListener("input", onNameInput);
+
+  el.exportButton.addEventListener("click", exportSubmission);
+
+  el.exportHeader.addEventListener("click", function () {
+    if (namesComplete()) return exportSubmission();
+    openSummary(state.names.last.trim() === "" ? el.lastName : el.firstName);
+  });
+
+  // ---- Export ------------------------------------------------------------
+
+  function slugify(text) {
+    return text
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function exportFileName() {
+    return [
+      quiz.slug,
+      quiz.fingerprint.slice(0, 8),
+      slugify(state.names.last) || "nom",
+      slugify(state.names.first) || "prenom"
+    ].join("-") + ".json";
+  }
+
+  function exportSubmission() {
+    if (!namesComplete()) return;
+    var submission = {
+      quizard: 1,
+      fingerprint: quiz.fingerprint,
+      last_name: state.names.last.trim(),
+      first_name: state.names.first.trim(),
+      exported_at: new Date().toISOString(),
+      answers: state.answers
+    };
+    var name = exportFileName();
+    var blob = new Blob([JSON.stringify(submission, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    showToast("Fichier " + name + " exporté");
+  }
+
+  function showToast(message) {
+    el.toastText.textContent = message;
+    el.toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.hidden = true; }, 4000);
+  }
+
+  function currentTheme() {
+    return state.theme || (darkQuery.matches ? "dark" : "light");
+  }
+
+  function applyTheme() {
+    var dark = currentTheme() === "dark";
+    var label = dark ? "Mode clair" : "Mode sombre";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    el.themeToggle.setAttribute("aria-label", dark ? "Passer en mode clair" : "Passer en mode sombre");
+    el.themeLabel.textContent = label;
+  }
+
+  el.themeToggle.addEventListener("click", function () {
+    state.theme = currentTheme() === "dark" ? "light" : "dark";
+    save();
+    applyTheme();
+  });
+
+  if (darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", function () {
+      if (!state.theme) applyTheme();
+    });
+  }
+
+  el.helpOpen.addEventListener("click", function () {
+    el.helpDialog.showModal();
+    el.helpClose.focus();
+  });
+
+  el.helpClose.addEventListener("click", function () {
+    el.helpDialog.close();
+  });
+
+  el.helpDialog.addEventListener("close", function () {
+    el.helpOpen.focus();
+  });
+
+  function closeResetDialog() {
+    if (el.resetDialog.open) el.resetDialog.close();
+  }
+
+  el.resetOpen.addEventListener("click", function () {
+    el.resetDialog.showModal();
+    el.resetCancel.focus();
+  });
+
+  el.resetCancel.addEventListener("click", closeResetDialog);
+
+  el.resetDialog.addEventListener("close", function () {
+    el.resetOpen.focus();
+  });
+
+  el.resetConfirm.addEventListener("click", function () {
+    var theme = state.theme;
+    try {
+      window.localStorage.removeItem(storageKey);
+    } catch (e) {
+    }
+    state = freshState();
+    state.theme = theme;
+    if (theme) save();
+    summaryOpen = false;
+    render();
+    closeResetDialog();
+    showToast("Le quiz a été réinitialisé");
+  });
+
+  el.select.addEventListener("change", function () {
+    goTo(Number(el.select.value), 0);
+  });
+
+  // ---- Rendering ---------------------------------------------------------
+
+  function renderSessionSelect() {
+    el.select.textContent = "";
+    quiz.sessions.forEach(function (session, s) {
+      var option = document.createElement("option");
+      option.value = String(s);
+      option.textContent = "Partie " + (s + 1) + " : " + session.title;
+      el.select.appendChild(option);
+    });
+  }
+
+  // How many numbers fit on one line of the band: all of them when they
+  // can, otherwise as many as fit between the two arrows.
+  function dotsWindowSize(total) {
+    var band = el.dots.parentNode.parentNode;
+    var style = window.getComputedStyle(band);
+    var width = band.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    var gap = parseFloat(window.getComputedStyle(el.dots).columnGap) || 0;
+    var fit = function (w) { return Math.max(1, Math.floor((w + gap) / (DOT_WIDTH + gap))); };
+    if (fit(width) >= total) return total;
+    return Math.min(total, fit(width - 2 * DOT_WIDTH));
+  }
+
+  function clampDotsStart(start, size, total) {
+    return Math.max(0, Math.min(start, total - size));
+  }
+
+  function renderDots() {
+    var p = state.position;
+    var total = quiz.sessions[p.session].questions.length;
+    var size = dotsWindowSize(total);
+    var key = p.session + ":" + p.question + ":" + size;
+    // Re-centre on the current question whenever it (or the room) changes;
+    // the arrows may then slide the window away without moving the question.
+    if (key !== dotsCentredFor) {
+      dotsStart = p.question - Math.floor(size / 2);
+      dotsCentredFor = key;
+    }
+    dotsStart = clampDotsStart(dotsStart, size, total);
+    var end = dotsStart + size;
+    var windowed = size < total;
+    el.dotsPrev.hidden = !windowed;
+    el.dotsNext.hidden = !windowed;
+    el.dotsPrev.setAttribute("aria-disabled", dotsStart === 0 ? "true" : "false");
+    el.dotsNext.setAttribute("aria-disabled", end >= total ? "true" : "false");
+    el.dots.setAttribute(
+      "aria-label",
+      windowed
+        ? "Questions " + (dotsStart + 1) + " à " + end + " sur " + total + " de la partie"
+        : "Questions de la partie"
+    );
+    el.dots.textContent = "";
+    for (var q = dotsStart; q < end; q++) el.dots.appendChild(makeDot(p.session, q));
+  }
+
+  function makeDot(session, q) {
+    var dot = document.createElement("button");
+    var answered = isAnswered(state.answers[session][q]);
+    dot.type = "button";
+    dot.className = "dot" + (answered ? " dot--answered" : "");
+    dot.setAttribute("data-question", String(q));
+    var circle = document.createElement("span");
+    circle.className = "dot__circle";
+    circle.textContent = String(q + 1);
+    dot.appendChild(circle);
+    dot.setAttribute(
+      "aria-label",
+      "Aller à la question " + (q + 1) + " de la partie " + (session + 1) +
+      (answered ? " (répondue)" : " (sans réponse)")
+    );
+    if (q === state.position.question && !summaryOpen) dot.setAttribute("aria-current", "step");
+    dot.addEventListener("click", function () {
+      goTo(session, q, function () {
+        var target = el.dots.querySelector('[data-question="' + q + '"]');
+        if (target) target.focus();
+      });
+    });
+    return dot;
+  }
+
+  function slideDots(direction) {
+    var total = quiz.sessions[state.position.session].questions.length;
+    var size = dotsWindowSize(total);
+    var start = clampDotsStart(dotsStart + direction * size, size, total);
+    if (start === dotsStart) return;
+    dotsStart = start;
+    renderDots();
+  }
+
+  el.dotsPrev.addEventListener("click", function () { slideDots(-1); });
+  el.dotsNext.addEventListener("click", function () { slideDots(1); });
+  window.addEventListener("resize", function () {
+    var p = state.position;
+    var size = dotsWindowSize(quiz.sessions[p.session].questions.length);
+    if (p.session + ":" + p.question + ":" + size !== dotsCentredFor) renderDots();
+  });
+
+  function renderProgress() {
+    var done = answeredCount(), total = totalCount();
+    el.progress.setAttribute("aria-valuemax", String(total));
+    el.progress.setAttribute("aria-valuenow", String(done));
+    el.progress.setAttribute("aria-valuetext", done + " sur " + total + " répondues");
+    el.progressFill.style.width = (total ? (100 * done) / total : 0) + "%";
+    el.progressButton.setAttribute(
+      "aria-label",
+      summaryOpen ? "Retour au quiz" : "Voir le résumé, " + done + " sur " + total + " questions répondues"
+    );
+  }
+
+  function renderQuestion() {
+    var p = state.position;
+    var question = quiz.sessions[p.session].questions[p.question];
+    var current = state.answers[p.session][p.question];
+
+    el.questionNumber.textContent = "Question " + (p.question + 1);
+    el.questionType.textContent = TYPE_LABELS[question.type] || "";
+    el.statement.innerHTML = question.text_html;
+
+    el.options.textContent = "";
+    if (question.type === "number") return renderNumberInput(current);
+    if (question.type === "text") return renderTextInput(current);
+
+    var multiple = question.type === "multiple";
+    el.options.setAttribute("role", multiple ? "group" : "radiogroup");
+    question.options.forEach(function (option, i) {
+      var button = document.createElement("button");
+      button.type = "button";
+      if (multiple) {
+        var picked = current.indexOf(option.text) !== -1;
+        button.className = "option option--multiple";
+        button.setAttribute("aria-pressed", picked ? "true" : "false");
+      } else {
+        button.className = "option";
+        button.setAttribute("role", "radio");
+        button.setAttribute("aria-checked", option.text === current ? "true" : "false");
+      }
+      button.innerHTML =
+        '<span class="option__letter" aria-hidden="true"></span>' +
+        '<span class="option__text"></span>' +
+        '<span class="option__mark" aria-hidden="true"></span>';
+      button.querySelector(".option__letter").textContent = LETTERS.charAt(i) || String(i + 1);
+      button.querySelector(".option__text").innerHTML = option.html;
+      button.addEventListener("click", function () {
+        choose(option.text);
+        el.options.children[i].focus();
+      });
+      el.options.appendChild(button);
+    });
+  }
+
+  // A large one-line input labelled by the Question, for numeric and free-text answers.
+  function answerInput(extraClass) {
+    el.options.removeAttribute("role");
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "answer-input " + extraClass;
+    input.setAttribute("autocomplete", "off");
+    input.setAttribute("spellcheck", "false");
+    input.setAttribute("aria-labelledby", "question-number statement");
+    return input;
+  }
+
+  function renderTextInput(current) {
+    var input = answerInput("text-input");
+    input.setAttribute("autocapitalize", "off");
+    input.value = current === null ? "" : current;
+    input.addEventListener("input", function () { onTextInput(input); });
+    el.options.appendChild(input);
+  }
+
+  function renderNumberInput(current) {
+    var input = answerInput("number-input");
+    input.setAttribute("inputmode", "decimal");
+    input.setAttribute("aria-describedby", "number-error");
+    input.setAttribute("aria-invalid", "false");
+    input.value = formatNumber(current);
+    var error = document.createElement("p");
+    error.className = "number-error";
+    error.id = "number-error";
+    error.setAttribute("role", "alert");
+    error.textContent = "Entrez un nombre";
+    error.hidden = true;
+    input.addEventListener("input", function () { onNumberInput(input, error); });
+    el.options.appendChild(input);
+    el.options.appendChild(error);
+  }
+
+  function renderPager() {
+    var p = state.position;
+    el.prev.disabled = p.session === 0 && p.question === 0;
+    if (!isLastOfSession()) el.nextLabel.textContent = "Suivant";
+    else if (!isLastSession()) el.nextLabel.textContent = "Partie suivante";
+    else el.nextLabel.textContent = "Terminer";
+  }
+
+  function renderSummary() {
+    var missing = totalCount() - answeredCount();
+    el.summaryView.classList.toggle("summary--complete", missing === 0);
+    el.summaryTitle.textContent = missing === 0
+      ? "Toutes les questions ont une réponse"
+      : missing + (missing > 1 ? " questions sont encore sans réponse" : " question est encore sans réponse");
+    renderExportState();
+
+    el.summarySessions.textContent = "";
+    quiz.sessions.forEach(function (session, s) {
+      var block = document.createElement("section");
+      block.className = "summary-session";
+      var head = document.createElement("div");
+      head.className = "summary-session__head";
+      var title = document.createElement("h2");
+      title.innerHTML =
+        '<span></span><span class="summary-session__sep" aria-hidden="true"></span><span></span>';
+      title.children[0].textContent = "Partie " + (s + 1);
+      title.children[2].textContent = session.title;
+      var count = document.createElement("span");
+      count.className = "summary-session__count";
+      count.textContent = sessionAnsweredCount(s) + " sur " + session.questions.length + " répondues";
+      head.appendChild(title);
+      head.appendChild(count);
+      block.appendChild(head);
+
+      var list = document.createElement("ul");
+      list.className = "summary-list";
+      session.questions.forEach(function (question, q) {
+        var answered = isAnswered(state.answers[s][q]);
+        var item = document.createElement("li");
+        var row = document.createElement("button");
+        row.type = "button";
+        row.className = "summary-row";
+        row.innerHTML =
+          '<span class="summary-row__number"></span>' +
+          '<span class="summary-row__text"></span>' +
+          '<span class="summary-row__arrow" aria-hidden="true">→</span>';
+        var number = row.querySelector(".summary-row__number");
+        number.textContent = String(q + 1);
+        if (answered) number.classList.add("summary-row__number--answered");
+        row.querySelector(".summary-row__text").textContent = question.summary;
+        row.setAttribute(
+          "aria-label",
+          "Partie " + (s + 1) + ", question " + (q + 1) + " : " + question.summary +
+          " (" + (answered ? "répondue" : "sans réponse") + ")"
+        );
+        row.addEventListener("click", function () { goTo(s, q, focusFirstOption); });
+        item.appendChild(row);
+        list.appendChild(item);
+      });
+      block.appendChild(list);
+      el.summarySessions.appendChild(block);
+    });
+  }
+
+  function renderExportState() {
+    var ready = namesComplete();
+    el.exportButton.disabled = !ready;
+    el.exportHint.hidden = ready;
+  }
+
+  function render() {
+    var p = state.position;
+    el.select.value = String(p.session);
+    el.questionView.hidden = summaryOpen;
+    el.pager.hidden = summaryOpen;
+    el.summaryView.hidden = !summaryOpen;
+    el.summaryToggle.setAttribute("aria-pressed", summaryOpen ? "true" : "false");
+    el.summaryLabel.textContent = summaryOpen ? "Retour au quiz" : "Résumé";
+    el.summaryToggle.setAttribute("aria-label", summaryOpen ? "Retour au quiz" : "Résumé");
+    if (el.lastName.value !== state.names.last) el.lastName.value = state.names.last;
+    if (el.firstName.value !== state.names.first) el.firstName.value = state.names.first;
+    renderDots();
+    renderProgress();
+    if (summaryOpen) renderSummary();
+    else {
+      renderQuestion();
+      renderPager();
+    }
+  }
+
+  applyTheme();
+  el.descriptionBody.innerHTML = quiz.description_html;
+  el.helpOpen.hidden = !quiz.description_html;
+  renderSessionSelect();
+  render();
+})();
+</script>
+</body>
+</html>
