@@ -374,17 +374,19 @@ clicks: 1
 
 # À vous !
 
-Dans la base **omop.sqlite**, trouver le **nombre de patients** ayant eu un **infarctus du myocarde**.
+Dans le fichier **omop.sqlite**, combien de **femmes** ont une **anémie** ?
 
 <div v-click="1" class="exercice">
 <pre class="bloc-code"><span class="c-cle">SELECT COUNT</span>(<span class="c-cle">DISTINCT</span> co.person_id)
 <span class="c-cle">FROM</span> condition_occurrence co
-<span class="c-sec">-- Inclure tous les descendants du concept (IDM antérieur, inférieur…)</span>
-<span class="c-cle">JOIN</span> concept_ancestor ca <span class="c-cle">ON</span> ca.descendant_concept_id = co.condition_concept_id
-<span class="c-cle">JOIN</span> concept c <span class="c-cle">ON</span> c.concept_id = ca.ancestor_concept_id
-<span class="c-sec">-- Infarctus du myocarde (SNOMED)</span>
+<span class="c-cle">JOIN</span> person p <span class="c-cle">ON</span> p.person_id = co.person_id
+<span class="c-cle">JOIN</span> concept c <span class="c-cle">ON</span> c.concept_id = co.condition_concept_id
+<span class="c-sec">-- Anémie (SNOMED)</span>
 <span class="c-cle">WHERE</span> c.vocabulary_id = <span class="c-cle">'SNOMED'</span>
-  <span class="c-cle">AND</span> c.concept_code = <span class="c-cle">'22298006'</span></pre>
+  <span class="c-cle">AND</span> c.concept_code = <span class="c-cle">'271737000'</span>
+<span class="c-sec">  -- Femme</span>
+  <span class="c-cle">AND</span> p.gender_concept_id = <span class="c-cle">8532</span>
+<span class="c-sec">-- Réponse : 28</span></pre>
 </div>
 
 ---
