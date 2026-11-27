@@ -1,19 +1,20 @@
 ---
 layout: cover
-class: titre-haut
 background: /wallpaper.png
 ---
 
 # Données source
+
+<p class="sous-titre-cover">Comprendre les données hospitalières.</p>
 
 ---
 surtitre: Données source
 clicks: 8
 ---
 
-# Comprendre les données hospitalières
+# Des silos de données
 
-Chaque métier utilise son propre logiciel propriétaire. Ce sont des **silos de données**.
+Chaque métier utilise son propre logiciel, adossé à une **base de données** indépendante.
 
 <div class="metiers">
   <div class="metier-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="metier">Radiologie</span><span>Serveur d’imagerie médicale (PACS)</span></div>
@@ -32,7 +33,7 @@ surtitre: Données source
 
 # Interopérabilité
 
-Les silos échangent des messages en **temps réel** via un **EAI**\* central qui sert de routeur.
+Les silos échangent des messages en **temps réel** via un **EAI**\* central qui joue le rôle de routeur.
 
 <SchemaEai />
 
@@ -187,7 +188,7 @@ surtitre: Données source
 clicks: 7
 ---
 
-# Pour de l’analyse, pourquoi ne pas interroger directement les bases sources ?
+# Pourquoi ne pas interroger directement les bases sources ?
 
 <div class="metiers limites">
   <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 1 }"><span class="metier">Performances</span><span>Bases conçues pour le soin, pas pour une analyse qui extrait des millions de lignes.</span></div>

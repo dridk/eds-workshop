@@ -42,7 +42,7 @@ const parColonne = colonnes.flatMap((_, c) => lignes.map(l => ({ v: l[c], c })))
     </div>
 
     <p class="moyenne" :class="{ cache: etape < 3 }">
-      <code>AVG(valeur)</code> : en Parquet, un seul bloc contigu à lire.
+      AVG(valeur) : en Parquet, un seul bloc contigu à lire.
     </p>
   </div>
 </template>

@@ -244,17 +244,15 @@
   position: relative;
 }
 
-.slidev-layout .flux-ia {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  margin: 20px 0 0;
+.flux-centre .bloc-plein {
   text-align: center;
-  font-size: 46px;
-  line-height: 1.15;
-  font-weight: 800;
-  color: var(--eds-action);
+}
+
+.flux-centre .eds-icone {
+  display: block;
+  margin: 0 auto;
+  font-size: 140px;
+  color: #ffffff;
 }
 
 /* ---------- Les 5 V ---------- */
@@ -302,21 +300,28 @@
 .blocs-journee {
   margin-top: 56px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 40px 20px;
   align-items: stretch;
 }
 
+.blocs-journee .journee-chevron {
+  align-self: center;
+  font-size: 44px;
+  color: #b4c2d3;
+}
+
 .blocs-journee > .carte {
-  min-height: 440px;
+  min-height: 300px;
+}
+
+.blocs-journee > .carte:first-child {
+  grid-column: 1 / -1;
+  min-height: 0;
 }
 
 .slidev-layout .carte .carte-titre {
   margin-bottom: 20px;
-}
-
-.slidev-layout.cover.titre-haut {
-  justify-content: flex-start;
 }
 
 .metiers {
@@ -597,7 +602,12 @@
 
 /* ---------- ETL ---------- */
 
+.slidev-layout.cover h1:has(+ .sous-titre-cover) {
+  margin-bottom: 16px;
+}
+
 .cover .sous-titre-cover {
+  margin-bottom: 56px;
   font-size: 40px;
   font-weight: 600;
   color: var(--eds-bleu-tres-clair);
@@ -674,14 +684,13 @@
   font-weight: 800;
   color: var(--eds-marine-fonce);
 }
-.pastille {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
+.medaille {
+  width: 32px;
+  height: 32px;
 }
-.pastille.bronze { background: #a86b3c; }
-.pastille.silver { background: #8f99a5; }
-.pastille.gold { background: #c09a2a; }
+.slidev-layout .couche .couche-nom.bronze { color: #a86b3c; }
+.slidev-layout .couche .couche-nom.silver { color: #8f99a5; }
+.slidev-layout .couche .couche-nom.gold { color: #c09a2a; }
 
 /* Transformations */
 .transformations {
@@ -693,6 +702,13 @@
 }
 
 /* Parquet */
+.slidev-layout h1 .titre-logo {
+  display: inline-block;
+  height: 1.3em;
+  width: auto;
+  margin-left: 0.3em;
+  vertical-align: -0.3em;
+}
 .parquet {
   margin-top: 24px;
   grid-template-columns: 1fr 1fr;
@@ -707,6 +723,13 @@
 }
 
 /* Polars et DuckDB */
+.slidev-layout pre.bloc-code.exercice-url {
+  margin-top: 8px;
+  font-size: 24px;
+}
+.exercice {
+  margin-top: 32px;
+}
 .outils {
   margin-top: 16px;
   gap: 48px;
@@ -746,6 +769,35 @@
   font-size: 36px;
   font-weight: 700;
   color: var(--eds-marine-fonce);
+}
+.slidev-layout:has(> .arrow-cote) {
+  display: flex;
+  flex-direction: column;
+}
+.arrow-cote {
+  flex: 1;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  column-gap: 120px;
+  padding-bottom: 100px;
+}
+.arrow-cote .arrow-schema {
+  margin: 0;
+  grid-template-columns: auto auto auto;
+  grid-template-areas:
+    "polars  .  ."
+    "haut    .  ."
+    "centre  d  duckdb"
+    "bas     .  ."
+    "parquet .  .";
+}
+.arrow-cote .arrow-polars,
+.arrow-cote .arrow-duckdb { justify-self: center; }
+.arrow-cote .arrow-g { grid-area: haut; line-height: 1; }
+.arrow-cote pre.arrow-code {
+  margin: 0;
 }
 .arrow-schema .arrow-centre.bloc-plein {
   padding: 22px 48px;
@@ -792,6 +844,26 @@
   font-weight: 800;
   color: var(--eds-action);
 }
+.oltp-olap .bases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.oltp-olap .base {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.oltp-olap .base img {
+  height: 1.1em;
+  width: auto;
+}
+.oltp-olap .libelle sup,
+.slidev-layout sup.appel {
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--eds-gris);
+}
 
 /* OMOP */
 .omop {
@@ -804,6 +876,22 @@
 }
 .omop code {
   justify-self: start;
+}
+.omop-schema {
+  display: block;
+  max-width: 100%;
+  max-height: 730px;
+  margin: -40px auto 0;
+}
+/* Projet Orchidée : courbe SARI */
+.image-sari {
+  display: block;
+  max-width: 100%;
+  max-height: 660px;
+  margin: 0 auto;
+}
+.slidev-layout .note-bas.source-sari {
+  bottom: 16px;
 }
 /* Requête sur le schéma en étoile */
 .requete-etoile {
@@ -846,6 +934,12 @@
 }
 .dagster .metier-ligne {
   grid-template-columns: 1fr;
+}
+.dagster .asset {
+  transition: opacity 0.35s ease;
+}
+.dagster .asset.cache {
+  opacity: 0;
 }
 .medaillon .flux-case {
   padding: 22px 24px;
@@ -893,4 +987,381 @@
 }
 .medaillon > .flux-colonne > .source-ligne:last-child {
   margin-bottom: auto;
+}
+
+/* Liste simple : une ligne par élément, sans colonne de libellé. */
+.metiers.liste .metier-ligne {
+  grid-template-columns: 1fr;
+}
+
+/* Formalités CNIL : une question, deux issues. */
+.formalites {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 32px;
+  row-gap: 20px;
+  align-items: center;
+  font-size: 32px;
+}
+.formalites-question {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.formalites-branche {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.formalites-reponse {
+  width: 2.6em;
+  font-weight: 800;
+  color: var(--eds-marine-fonce);
+}
+
+/* ---------- La gouvernance ---------- */
+
+.gouvernance-comites .metier-ligne {
+  grid-template-columns: 620px 1fr;
+}
+
+
+.droits-personnes .metier-ligne {
+  grid-template-columns: 500px 1fr;
+}
+
+/* Carte des EDS en France : tableau de bord */
+.carte-eds {
+  margin-top: -24px;
+  display: grid;
+  grid-template-columns: 790px 1fr;
+  gap: 24px;
+  height: 685px;
+}
+.carte-eds .cadre {
+  min-height: 0;
+  padding: 8px;
+  border: 1px solid var(--eds-bleu-tres-clair);
+  border-radius: var(--eds-rayon);
+  background: #ffffff;
+}
+.carte-eds .cadre img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.carte-eds-droite {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  min-height: 0;
+}
+.carte-eds-chiffres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.carte-eds-chiffres > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  padding: 14px 20px;
+  border: 1px solid var(--eds-bleu-tres-clair);
+  border-radius: var(--eds-rayon);
+  background: #ffffff;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--eds-gris);
+}
+.carte-eds-chiffres .chiffre {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--eds-marine-fonce);
+}
+.carte-eds-chiffres > div > span:last-child {
+  min-height: 2.4em;
+  display: flex;
+  align-items: center;
+}
+
+/* Anonymisation : les deux méthodes sous les colonnes */
+.methodes-anonymisation .metiers {
+  margin-top: 16px;
+}
+.methodes-anonymisation .metier-ligne {
+  grid-template-columns: 440px 1fr;
+}
+
+/* OMOP : vocabulaire standardisé */
+.omop-definition {
+  margin: 0 0 36px;
+  gap: 8px;
+  font-size: 30px;
+}
+.omop-definition .metier-ligne {
+  grid-template-columns: 340px 1fr;
+}
+.omop-exemple {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--eds-carte);
+  border: 1px solid var(--eds-bordure);
+  font-size: 26px;
+}
+.omop-exemple th,
+.omop-exemple td {
+  padding: 6px 20px;
+  border: 1px solid var(--eds-bordure);
+  text-align: left;
+}
+.omop-exemple th {
+  font-weight: 700;
+  color: var(--eds-marine-fonce);
+}
+.omop-exemple td:nth-child(3),
+.omop-exemple td:nth-child(4) {
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--eds-bleu-mono);
+}
+
+/* ---------- Exploitation ---------- */
+
+.slidev-layout:has(> .trois-approches) {
+  display: flex;
+  flex-direction: column;
+}
+.trois-approches {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: center;
+  gap: 40px;
+  padding-bottom: 140px;
+}
+.trois-approches > .carte:not(.carte-large) {
+  min-height: 300px;
+}
+.trois-approches > .carte-large {
+  grid-column: 1 / -1;
+}
+
+.descriptive .metier-ligne {
+  grid-template-columns: 480px 1fr;
+}
+
+/* Cohorte historique */
+.slidev-layout h1 + p + .schema-cohorte {
+  margin-top: 8px;
+}
+.legende-cohorte {
+  margin-top: 24px;
+  display: flex;
+  gap: 56px;
+  font-size: 26px;
+  color: var(--eds-texte);
+}
+.legende-cohorte span {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.legende-cohorte .pastille {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.pastille.inclusion {
+  background: #ffffff;
+  border: 5px solid var(--eds-bleu-moyen);
+}
+.pastille.evenement {
+  background: var(--eds-marine-fonce);
+}
+.pastille.censure {
+  width: 5px;
+  height: 30px;
+  border-radius: 0;
+  background: var(--eds-marine-fonce);
+}
+
+.criteres .metiers {
+  margin-top: 8px;
+  gap: 20px;
+}
+
+.criteres .metiers + .libelle {
+  margin-top: 40px;
+}
+
+.centre-schema {
+  display: flex;
+  justify-content: center;
+}
+
+/* Kaplan-Meier */
+.survie {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 72px;
+  align-items: center;
+}
+.survie .metiers {
+  margin-top: 0;
+  gap: 36px;
+  font-size: 30px;
+}
+.survie .metier-ligne {
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+/* Modèle prédictif */
+.tableau-ml {
+  margin-top: 40px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 28px;
+}
+.slidev-layout .formule-ml {
+  margin-top: 40px;
+  font-size: 40px;
+  color: var(--eds-marine-fonce);
+}
+.tableau-ml td,
+.tableau-ml tbody th,
+.tableau-ml .colonnes th:nth-child(n + 3) {
+  padding: 14px 24px;
+  border: 1px solid var(--eds-bordure);
+  background: var(--eds-carte);
+  text-align: left;
+}
+.tableau-ml th {
+  font-weight: 700;
+  color: var(--eds-marine-fonce);
+}
+.tableau-ml .cible {
+  background: var(--eds-bleu-pale);
+  font-weight: 700;
+  color: var(--eds-marine-fonce);
+}
+.tableau-ml .groupes th {
+  padding: 0 0 12px;
+  text-align: center;
+}
+.tableau-ml .groupes span,
+.tableau-ml .axe-observations span {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--eds-gris);
+}
+.tableau-ml .groupes i,
+.tableau-ml .axe-observations i {
+  font-family: 'KaTeX_Math', serif;
+  font-size: 30px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tableau-ml tbody th.axe-observations {
+  padding: 0 12px 0 0;
+  border: none;
+  background: none;
+  width: 1px;
+}
+.tableau-ml .axe-observations span {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+/* Modèle de langage */
+.llm {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: 1.3fr auto 1fr auto 1fr auto 0.8fr;
+  gap: 28px;
+  align-items: center;
+}
+.llm > .flux-case:first-child {
+  font-style: italic;
+}
+.llm > .flux-case {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.llm-outil {
+  gap: 4px;
+}
+.llm-outil b {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--eds-marine-fonce);
+}
+.llm-outil span {
+  font-size: 26px;
+  color: var(--eds-gris);
+}
+.llm .bloc-plein {
+  text-align: center;
+}
+.llm .eds-icone {
+  display: block;
+  margin: 0 auto;
+  font-size: 96px;
+  color: #ffffff;
+}
+
+/* Outils d'orchestration ETL */
+.outils-etl {
+  width: fit-content;
+  margin: 120px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 440px);
+  gap: 48px 64px;
+}
+.outil-etl {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 36px;
+  background: var(--eds-carte);
+  border: 1px solid var(--eds-bordure);
+  border-radius: 12px;
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--eds-texte-fort);
+}
+.slidev-layout .outil-etl img {
+  height: 96px;
+  width: 96px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Conclusion */
+.metiers.conclusion {
+  margin-top: 64px;
+  gap: 28px;
+}
+.conclusion .metier-ligne {
+  grid-template-columns: 1fr;
+}
+.conclusion .metier-ligne {
+  font-weight: 400;
+}
+.conclusion strong {
+  font-weight: 800;
 }

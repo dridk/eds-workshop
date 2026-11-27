@@ -27,9 +27,34 @@ surtitre: Workshop
 surtitre: Introduction
 ---
 
+# Notre journée
+
+Apprendre à **construire** et **exploiter** un entrepôt de données de santé (EDS).
+
+<div class="blocs-journee">
+  <Carte titre="Introduction">
+    Définition et réglementation.
+  </Carte>
+  <Carte titre="Données source">
+    Comprendre les données hospitalières.
+  </Carte>
+  <carbon-chevron-right class="journee-chevron" />
+  <Carte titre="Architecture">
+    Construire un ETL en Python.
+  </Carte>
+  <carbon-chevron-right class="journee-chevron" />
+  <Carte titre="Exploitation">
+    Savoir réaliser une étude sur un EDS.
+  </Carte>
+</div>
+
+---
+surtitre: Introduction
+---
+
 # Qu’est-ce qu’un entrepôt de données de santé ?
 
-Un **collecteur unique** rassemblant l'ensemble des données hospitalières pour différentes finalitées.
+Une **base de données** qui rassemble durablement des données de santé provenant de différentes sources.
 
 <div class="flux">
   <div class="flux-colonne">
@@ -41,9 +66,7 @@ Un **collecteur unique** rassemblant l'ensemble des données hospitalières pour
   </div>
   <Fleche taille="88" />
   <div class="flux-centre">
-    <BlocPlein titre="EDS">Entrepôt de données de santé : un seul endroit pour toutes les données.</BlocPlein>
-    <p v-click="2" class="flux-ia">Le futur des EDS<br>se jouera avec les IA</p>
-  </div>
+    <BlocPlein titre="EDS"><carbon-data-base class="eds-icone" /></BlocPlein>  </div>
   <Fleche taille="88" />
   <div class="flux-colonne">
     <p class="libelle">Usages</p>
@@ -55,38 +78,27 @@ Un **collecteur unique** rassemblant l'ensemble des données hospitalières pour
 
 ---
 surtitre: Introduction
-clicks: 5
 ---
 
-# Les propriétés d’un EDS : les 5 V
+# Les EDS en France
 
-<div class="cinq-v">
-  <div class="v-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="v-terme"><b>V</b>olume</span><span>Des données parfois massives.</span></div>
-  <div class="v-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="v-terme"><b>V</b>élocité</span><span>Des données qui doivent être requêtables rapidement.</span></div>
-  <div class="v-ligne" :class="{ estompe: ![0, 3].includes($clicks) }"><span class="v-terme"><b>V</b>ariabilité</span><span>Des formats de données hétérogènes.</span></div>
-  <div class="v-ligne" :class="{ estompe: ![0, 4].includes($clicks) }"><span class="v-terme"><b>V</b>éracité</span><span>Des données à mettre en qualité.</span></div>
-  <div class="v-ligne" :class="{ estompe: ![0, 5].includes($clicks) }"><span class="v-terme"><b>V</b>aleur</span><span>Uniquement des données valorisables.</span></div>
+<div class="carte-eds">
+  <div class="cadre carte"><img src="/images/carte-eds-france.png" alt="Carte des entrepôts de données de santé en France" /></div>
+  <div class="carte-eds-droite">
+    <div class="carte-eds-chiffres">
+      <div><span class="chiffre">52</span><span>acteurs publics</span></div>
+      <div><span class="chiffre">45</span><span>acteurs privés à but non lucratif</span></div>
+      <div><span class="chiffre">31</span><span>acteurs privés</span></div>
+    </div>
+    <div class="cadre courbe"><img src="/images/courbe-eds-france.png" alt="Évolution du nombre d’EDS recensés par la CNIL depuis 2017" /></div>
+  </div>
 </div>
 
+<p class="note-bas">Source : <a href="https://carto-eds.beta.cnil.fr/" target="_blank">carto-eds.beta.cnil.fr</a></p>
+
 ---
-surtitre: Introduction
+src: ./pages/00-reglementation.md
 ---
-
-# Notre journée
-
-Nous allons construire pas à pas un EDS, à partir de **données synthétiques**.
-
-<div class="blocs-journee">
-  <Carte titre="Données source">
-    Comprendre les données hospitalières.
-  </Carte>
-  <Carte titre="ETL">
-    Construire un ETL en Python.
-  </Carte>
-  <Carte titre="Consommation">
-    Exploiter la donnée d’un EDS.
-  </Carte>
-</div>
 
 ---
 src: ./pages/01-donnees-source.md
@@ -97,5 +109,5 @@ src: ./pages/02-transformation.md
 ---
 
 ---
-src: ./pages/03-consommation.md
+src: ./pages/04-methodologie.md
 ---
