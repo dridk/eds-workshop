@@ -1,11 +1,16 @@
-# Welcome to [Slidev](https://github.com/slidevjs/slidev)!
+# EDS Workshop
 
-To start the slide show:
+Workshop sur les entrepôts de données de santé.
 
-- `npm install`
-- `npm run dev`
-- visit <http://localhost:3030>
+Réalisé avec [Slidev](https://sli.dev/).
 
-Edit the [slides.md](./slides.md) to see the changes.
+## Lancer la présentation
 
-Learn more about Slidev at the [documentation](https://sli.dev/).
+```bash
+git clone https://github.com/dridk/eds-workshop.git
+cd eds-workshop
+npm install
+npm run dev
+```
+
+Puis ouvrir <http://localhost:3030>.
