@@ -1,6 +1,8 @@
 [build]
+base = "slides"
 publish = "dist"
 command = "npm run build"
+edge_functions = "netlify/edge-functions"
 
 [build.environment]
 NODE_VERSION = "24"

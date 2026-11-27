@@ -8,7 +8,7 @@ Réalisé avec [Slidev](https://sli.dev/).
 
 ```bash
 git clone https://github.com/dridk/eds-workshop.git
-cd eds-workshop
+cd eds-workshop/slides
 npm install
 npm run dev
 ```
