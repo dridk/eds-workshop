@@ -1,7 +1,7 @@
 <!-- Carte blanche. `niveau` (1, 2 ou 3) fixe la couleur du bandeau ; sans `niveau`, pas de bandeau. -->
 <script setup lang="ts">
 defineProps<{ niveau?: 1 | 2 | 3 | '1' | '2' | '3', libelle?: string, titre?: string }>()
-const bandeaux: Record<string, string> = { 1: '#aac6e6', 2: '#4b7cb5', 3: '#17456f' }
+const bandeaux: Record<string, string> = { 1: 'var(--eds-violet-clair)', 2: 'var(--eds-violet)', 3: 'var(--eds-prune-fonce)' }
 </script>
 
 <template>
@@ -18,9 +18,9 @@ const bandeaux: Record<string, string> = { 1: '#aac6e6', 2: '#4b7cb5', 3: '#1745
 <style scoped>
 .carte {
   background: #ffffff;
-  border: 1px solid #dde4ec;
+  border: 1px solid var(--eds-bordure);
   border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(18, 49, 77, 0.06);
+  box-shadow: 0 1px 3px rgba(99, 0, 60, 0.06);
   overflow: hidden;
 }
 .bandeau {
@@ -29,7 +29,7 @@ const bandeaux: Record<string, string> = { 1: '#aac6e6', 2: '#4b7cb5', 3: '#1745
 .corps {
   padding: 40px 44px 44px;
   font-size: 32px;
-  color: #3a4a61;
+  color: var(--eds-texte);
 }
 .carte-libelle {
   margin: 0 0 12px;
@@ -37,7 +37,7 @@ const bandeaux: Record<string, string> = { 1: '#aac6e6', 2: '#4b7cb5', 3: '#1745
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #1f6ab0;
+  color: var(--eds-accent);
 }
 .carte-titre {
   margin: 0 0 20px;
@@ -45,6 +45,6 @@ const bandeaux: Record<string, string> = { 1: '#aac6e6', 2: '#4b7cb5', 3: '#1745
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: #12314d;
+  color: var(--eds-titre);
 }
 </style>

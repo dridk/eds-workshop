@@ -56,16 +56,16 @@ const annees = [2013, 2015, 2017, 2019, 2021, 2023, 2026]
 <style scoped>
 .schema-cohorte {
   display: block;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Open Sans', sans-serif;
 }
-.periode { fill: var(--eds-bleu-pale); }
+.periode { fill: var(--eds-violet-pale); }
 .periode-titre {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-anchor: middle;
-  fill: var(--eds-action);
+  fill: var(--eds-accent);
 }
 .aujourdhui {
   stroke: var(--eds-gris);
@@ -85,24 +85,24 @@ const annees = [2013, 2015, 2017, 2019, 2021, 2023, 2026]
   fill: var(--eds-texte);
 }
 .trait {
-  stroke: var(--eds-bleu-moyen);
+  stroke: var(--eds-violet);
   stroke-width: 6;
 }
 .inclusion {
   fill: #ffffff;
-  stroke: var(--eds-bleu-moyen);
+  stroke: var(--eds-violet);
   stroke-width: 5;
 }
-.evenement { fill: var(--eds-marine-fonce); }
+.evenement { fill: var(--eds-prune); }
 .censure {
-  stroke: var(--eds-marine-fonce);
+  stroke: var(--eds-prune);
   stroke-width: 5;
 }
 .axe {
-  stroke: var(--eds-bleu-clair);
+  stroke: var(--eds-violet-clair);
   stroke-width: 2;
 }
-.axe-pointe { fill: var(--eds-bleu-clair); }
+.axe-pointe { fill: var(--eds-violet-clair); }
 .annee {
   font-size: 24px;
   text-anchor: middle;

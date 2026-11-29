@@ -14,9 +14,9 @@ defineProps<{ titre?: string }>()
 .bloc-plein {
   padding: 44px 48px;
   border-radius: 6px;
-  background: #17456f;
+  background: var(--eds-prune-fonce);
   font-size: 32px;
-  color: #d6e4f2;
+  color: var(--eds-violet-tres-clair);
 }
 .bloc-titre {
   margin: 0 0 14px;

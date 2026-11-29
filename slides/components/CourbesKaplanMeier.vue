@@ -68,9 +68,9 @@ const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/ /g, ' ')
 <style scoped>
 .courbes-km {
   display: block;
-  font-family: 'Manrope', sans-serif;
-  --km-a: var(--eds-marine-fonce);
-  --km-b: var(--eds-bleu-ciel);
+  font-family: 'Open Sans', sans-serif;
+  --km-a: var(--eds-prune);
+  --km-b: var(--eds-accent-vif);
 }
 .grille {
   stroke: var(--eds-bordure);

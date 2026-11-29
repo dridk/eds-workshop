@@ -98,23 +98,23 @@ svg {
 }
 
 .lien {
-  stroke: var(--eds-bleu-clair);
+  stroke: var(--eds-violet-clair);
   stroke-width: 2;
 }
 .pointe {
-  fill: var(--eds-bleu-clair);
+  fill: var(--eds-violet-clair);
 }
 
 .case {
   fill: var(--eds-carte);
   stroke: var(--eds-bordure);
   stroke-width: 2;
-  filter: drop-shadow(0 1px 3px rgba(18, 49, 77, 0.06));
+  filter: drop-shadow(0 1px 3px rgba(99, 0, 60, 0.06));
 }
 .silo-nom {
   font-size: 32px;
   font-weight: 700;
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-accent);
 }
 .silo-metier {
   font-size: 23px;
@@ -123,7 +123,7 @@ svg {
 }
 
 .eai {
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 .eai-nom {
   font-size: 56px;
@@ -133,14 +133,14 @@ svg {
 .eai-role {
   font-size: 26px;
   font-weight: 600;
-  fill: var(--eds-bleu-clair);
+  fill: var(--eds-violet-clair);
 }
 .eai-role.route {
   animation: routage var(--cycle) ease-in-out infinite;
 }
 
 .message {
-  fill: var(--eds-action);
+  fill: var(--eds-accent);
   stroke: #ffffff;
   stroke-width: 3;
   opacity: 0;
@@ -163,9 +163,9 @@ svg {
   38%, 100% { transform: translate(var(--x2), var(--y)); opacity: 0; }
 }
 @keyframes routage {
-  0%, 34% { fill: var(--eds-bleu-clair); }
+  0%, 34% { fill: var(--eds-violet-clair); }
   42%, 50% { fill: #ffffff; }
-  58%, 100% { fill: var(--eds-bleu-clair); }
+  58%, 100% { fill: var(--eds-violet-clair); }
 }
 @keyframes sortant {
   0%, 54% { transform: translate(var(--x2), var(--y)); opacity: 0; }

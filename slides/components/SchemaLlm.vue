@@ -42,7 +42,7 @@ const px = (c: { x: number, l: number }) => ({
     <svg class="liens" :viewBox="`0 0 ${L} ${H}`" :width="L" :height="H" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="llm-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-          <path d="M0 1L10 5L0 9z" fill="#12314d" />
+          <path d="M0 1L10 5L0 9z" fill="var(--eds-prune)" />
         </marker>
       </defs>
       <g v-for="l in liens" :key="l.aller">
@@ -87,7 +87,7 @@ const px = (c: { x: number, l: number }) => ({
 .schema-llm {
   position: relative;
   margin-top: 24px;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Open Sans', sans-serif;
 }
 
 
@@ -95,7 +95,7 @@ const px = (c: { x: number, l: number }) => ({
   position: absolute;
   top: 0;
   box-sizing: border-box;
-  border: 2px solid var(--eds-bleu-clair);
+  border: 2px solid var(--eds-violet-clair);
   border-radius: 10px;
 }
 .groupe-nom {
@@ -105,7 +105,7 @@ const px = (c: { x: number, l: number }) => ({
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--eds-action);
+  color: var(--eds-accent);
 }
 
 .liens {
@@ -114,7 +114,7 @@ const px = (c: { x: number, l: number }) => ({
   overflow: visible;
 }
 .lien {
-  stroke: var(--eds-marine-fonce);
+  stroke: var(--eds-prune);
   stroke-width: 2.5;
 }
 .lien-texte {
@@ -143,7 +143,7 @@ const px = (c: { x: number, l: number }) => ({
 .case-icone {
   width: 48px;
   height: 48px;
-  color: var(--eds-action);
+  color: var(--eds-accent);
 }
 .case-logo {
   height: 48px;
@@ -152,7 +152,7 @@ const px = (c: { x: number, l: number }) => ({
   margin: 4px 0 0;
   font-size: 28px;
   font-weight: 700;
-  color: var(--eds-marine-fonce);
+  color: var(--eds-titre);
 }
 .case-desc {
   margin: 0 0 6px;
@@ -171,6 +171,6 @@ const px = (c: { x: number, l: number }) => ({
   font-family: 'IBM Plex Mono', monospace;
   font-size: 22px;
   font-weight: 600;
-  color: var(--eds-bleu-mono);
+  color: var(--eds-mono);
 }
 </style>

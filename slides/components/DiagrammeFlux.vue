@@ -46,7 +46,7 @@
 <style scoped>
 .diagramme-flux {
   display: block;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Open Sans', sans-serif;
 }
 .case {
   fill: #ffffff;
@@ -54,14 +54,14 @@
   stroke-width: 2;
 }
 .case.forte {
-  fill: var(--eds-marine);
-  stroke: var(--eds-marine);
+  fill: var(--eds-prune-fonce);
+  stroke: var(--eds-prune-fonce);
 }
 .lien {
-  stroke: var(--eds-action);
+  stroke: var(--eds-accent);
   stroke-width: 3;
 }
-.pointe { fill: var(--eds-action); }
+.pointe { fill: var(--eds-accent); }
 .ligne {
   font-size: 28px;
   font-weight: 500;
@@ -72,7 +72,7 @@
   font-size: 30px;
   font-weight: 800;
   text-anchor: middle;
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 .gauche { text-anchor: start; }
 .blanc { fill: #ffffff; }

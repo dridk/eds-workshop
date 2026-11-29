@@ -1,6 +1,5 @@
 ---
 layout: cover
-background: /wallpaper.png
 ---
 
 # Architecture
@@ -205,7 +204,7 @@ surtitre: ETL · Transformation
 clicks: 7
 ---
 
-# Polars et DuckDB : les fleurons du data engineering
+# Polars et DuckDB
 
 <div class="deux-colonnes outils">
   <div class="outil" :class="{ estompe: $clicks >= 6 }">

@@ -94,18 +94,18 @@ const pistes = (s: Sejour) => s.mouvements.map(m => `minmax(0, ${m.duree}fr)`).j
 .patient {
   grid-column: 2 / -1;
   padding: 18px 28px;
-  background: var(--eds-marine-fonce);
+  background: var(--eds-prune);
   color: #ffffff;
   font-size: 30px;
 }
 .patient span {
-  color: var(--eds-bleu-clair);
+  color: var(--eds-violet-clair);
 }
 .sejour {
   padding: 16px 24px;
   background: var(--eds-carte);
-  border: 2px solid var(--eds-bleu-moyen);
-  color: var(--eds-marine-fonce);
+  border: 2px solid var(--eds-violet);
+  color: var(--eds-titre);
   font-size: 28px;
 }
 .sejour span {
@@ -129,7 +129,7 @@ const pistes = (s: Sejour) => s.mouvements.map(m => `minmax(0, ${m.duree}fr)`).j
   text-align: right;
   font-size: 22px;
   color: var(--eds-gris);
-  border-top: 2px solid var(--eds-bleu-clair);
+  border-top: 2px solid var(--eds-violet-clair);
 }
 .axe::after {
   content: '';
@@ -137,6 +137,6 @@ const pistes = (s: Sejour) => s.mouvements.map(m => `minmax(0, ${m.duree}fr)`).j
   top: -8px;
   right: 0;
   border: 7px solid transparent;
-  border-left: 12px solid var(--eds-bleu-clair);
+  border-left: 12px solid var(--eds-violet-clair);
 }
 </style>

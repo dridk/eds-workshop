@@ -5,7 +5,8 @@ canvasWidth: 1920
 aspectRatio: 16/9
 colorSchema: light
 fonts:
-  sans: Manrope
+  sans: Open Sans
+  serif: Montserrat
   mono: IBM Plex Mono
   weights: '400,500,600,700,800'
   provider: google
@@ -14,14 +15,47 @@ drawings:
 transition: slide-left
 comark: true
 layout: cover
-background: /wallpaper.png
+accueil: true
 surtitre: Workshop
 ---
 
 # Entrepôt de données de santé
 
 <p class="auteur">Dr Sacha SCHUTZ</p>
-<p class="date">23 novembre 2026</p>
+<p class="date">2 décembre 2026</p>
+
+---
+surtitre: Introduction
+---
+
+# Dr Sacha Schutz
+
+<div class="intervenant">
+  <div class="intervenant-identite">
+    <p class="intervenant-role">Praticien hospitalier au CHU de Brest · Responsable de l’entrepôt de données de santé</p>
+  </div>
+  <div class="intervenant-parcours">
+    <div class="parcours-bloc">
+      <p class="libelle">Au CHU de Brest</p>
+      <p>Depuis 3 ans, conception et déploiement d’une architecture de type <strong>data lake</strong>.</p>
+    </div>
+    <div class="parcours-bloc">
+      <p class="libelle">Qualifications</p>
+      <ul>
+        <li>Médecin, spécialiste en <strong>génétique moléculaire</strong></li>
+        <li><strong>Bioinformaticien</strong></li>
+      </ul>
+    </div>
+    <div class="parcours-bloc">
+      <p class="libelle">Expériences</p>
+      <ul>
+        <li>Développement <strong>C++</strong> et logiciels <strong>open source</strong></li>
+        <li><strong>Data engineering</strong></li>
+        <li>Développeur <strong>freelance</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 ---
 surtitre: Introduction

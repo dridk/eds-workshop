@@ -1,6 +1,5 @@
 ---
 layout: cover
-background: /wallpaper.png
 ---
 
 # Données source

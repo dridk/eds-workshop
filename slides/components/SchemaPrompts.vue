@@ -52,7 +52,7 @@ const boucle = `M${xDepart} ${caseY - jeu} V${boucleY} H${xArrivee} V${caseY - j
     <svg class="liens" :viewBox="`0 0 ${L} ${H}`" :width="L" :height="H" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="prompts-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-          <path d="M0 1L10 5L0 9z" fill="#12314d" />
+          <path d="M0 1L10 5L0 9z" fill="var(--eds-prune)" />
         </marker>
       </defs>
       <path :d="boucle" class="lien" fill="none" marker-end="url(#prompts-pointe)" />
@@ -96,7 +96,7 @@ const boucle = `M${xDepart} ${caseY - jeu} V${boucleY} H${xArrivee} V${caseY - j
 .schema-prompts {
   position: relative;
   margin-top: 16px;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Open Sans', sans-serif;
 }
 
 .liens {
@@ -105,14 +105,14 @@ const boucle = `M${xDepart} ${caseY - jeu} V${boucleY} H${xArrivee} V${caseY - j
   overflow: visible;
 }
 .lien {
-  stroke: var(--eds-marine-fonce);
+  stroke: var(--eds-prune);
   stroke-width: 2.5;
 }
 .chevron {
   position: absolute;
   width: 44px;
   height: 44px;
-  color: #b4c2d3;
+  color: var(--eds-violet-clair);
 }
 .boucle-texte {
   dominant-baseline: central;
@@ -143,13 +143,13 @@ const boucle = `M${xDepart} ${caseY - jeu} V${boucleY} H${xArrivee} V${caseY - j
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--eds-action);
+  color: var(--eds-accent);
 }
 .case-icone {
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  color: var(--eds-action);
+  color: var(--eds-accent);
 }
 .corps {
   flex: 1;
@@ -165,17 +165,17 @@ const boucle = `M${xDepart} ${caseY - jeu} V${boucleY} H${xArrivee} V${caseY - j
   font-size: 24px;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--eds-marine-fonce);
+  color: var(--eds-titre);
 }
 .skill {
   margin: 0;
   padding: 4px 8px;
   border-radius: var(--eds-rayon-chip);
-  background: var(--eds-bleu-pale);
+  background: var(--eds-violet-pale);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 17px;
   font-weight: 600;
-  color: var(--eds-bleu-mono);
+  color: var(--eds-mono);
   white-space: nowrap;
 }
 
@@ -199,6 +199,6 @@ const boucle = `M${xDepart} ${caseY - jeu} V${boucleY} H${xArrivee} V${caseY - j
   width: 44px;
   font-family: 'IBM Plex Mono', monospace;
   font-weight: 600;
-  color: var(--eds-bleu-mono);
+  color: var(--eds-mono);
 }
 </style>

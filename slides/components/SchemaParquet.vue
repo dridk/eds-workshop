@@ -49,9 +49,9 @@ const parColonne = colonnes.flatMap((_, c) => lignes.map(l => ({ v: l[c], c })))
 
 <style scoped>
 .schema-parquet {
-  --t0: #d6e4f2;
-  --t1: #aac6e6;
-  --t2: #4b7cb5;
+  --t0: var(--eds-violet-tres-clair);
+  --t1: var(--eds-violet-clair);
+  --t2: var(--eds-violet);
   font-family: 'IBM Plex Mono', monospace;
 }
 
@@ -70,13 +70,13 @@ const parColonne = colonnes.flatMap((_, c) => lignes.map(l => ({ v: l[c], c })))
   font-weight: 700;
 }
 
-.t0 { background: var(--t0); color: var(--eds-marine-fonce); }
-.t1 { background: var(--t1); color: var(--eds-marine-fonce); }
+.t0 { background: var(--t0); color: var(--eds-titre); }
+.t1 { background: var(--t1); color: var(--eds-titre); }
 .t2 { background: var(--t2); color: #ffffff; }
 
 .bande-bloc {
   margin-bottom: 32px;
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   transition: opacity 0.35s ease;
 }
 .bande-bloc .libelle {
@@ -101,9 +101,9 @@ const parColonne = colonnes.flatMap((_, c) => lignes.map(l => ({ v: l[c], c })))
 }
 
 .moyenne {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
-  color: var(--eds-marine-fonce);
+  color: var(--eds-titre);
   transition: opacity 0.35s ease;
 }
 

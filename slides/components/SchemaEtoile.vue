@@ -85,7 +85,7 @@ svg {
 }
 
 .lien {
-  stroke: var(--eds-bleu-clair);
+  stroke: var(--eds-violet-clair);
   stroke-width: 2;
 }
 
@@ -95,7 +95,7 @@ svg {
   stroke-width: 2;
 }
 .entete {
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 .entete-titre {
   font-size: 32px;
@@ -106,10 +106,10 @@ svg {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 28px;
   font-weight: 600;
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 .champ.cle {
-  fill: var(--eds-action);
+  fill: var(--eds-accent);
 }
 .exemple {
   font-family: 'IBM Plex Mono', monospace;
@@ -119,6 +119,6 @@ svg {
 .table-nom {
   font-size: 30px;
   font-weight: 800;
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 </style>

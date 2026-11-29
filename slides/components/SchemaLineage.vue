@@ -62,7 +62,7 @@ const liens = [
     <svg class="liens" :viewBox="`0 0 ${L} ${H}`" :width="L" :height="H" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <marker id="lineage-pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
-          <path d="M0 1L10 5L0 9z" fill="#4b7cb5" />
+          <path d="M0 1L10 5L0 9z" fill="var(--eds-violet)" />
         </marker>
       </defs>
       <path v-for="l in liens" :key="l.cle" :d="l.d" class="lien" marker-end="url(#lineage-pointe)" />
@@ -89,7 +89,7 @@ const liens = [
 .groupe {
   position: absolute;
   border-radius: 10px;
-  background: var(--eds-bleu-pale);
+  background: var(--eds-violet-pale);
 }
 .groupe-nom {
   display: flex;
@@ -117,7 +117,7 @@ const liens = [
 }
 .lien {
   fill: none;
-  stroke: #4b7cb5;
+  stroke: var(--eds-violet);
   stroke-width: 2.5;
 }
 
@@ -142,13 +142,13 @@ const liens = [
   font-family: 'IBM Plex Mono', monospace;
   font-size: 26px;
   font-weight: 600;
-  color: var(--eds-marine-fonce);
+  color: var(--eds-titre);
 }
 .asset-icone {
   flex: none;
   width: 26px;
   height: 26px;
-  color: var(--eds-action);
+  color: var(--eds-accent);
 }
 .asset-desc {
   margin: 0;

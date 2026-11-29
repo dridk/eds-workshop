@@ -115,15 +115,15 @@ svg {
   color: var(--eds-gris);
 }
 .legende-schema b {
-  color: var(--eds-marine-fonce);
+  color: var(--eds-titre);
 }
 
 .lien {
-  stroke: var(--eds-bleu-clair);
+  stroke: var(--eds-violet-clair);
   stroke-width: 2;
 }
 .emetteur {
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 .eds,
 .base {
@@ -134,7 +134,7 @@ svg {
 .nom {
   font-size: 48px;
   font-weight: 800;
-  fill: var(--eds-marine-fonce);
+  fill: var(--eds-prune);
 }
 .nom.clair {
   fill: #ffffff;
@@ -152,7 +152,7 @@ svg {
   animation-iteration-count: infinite;
 }
 .message {
-  fill: var(--eds-action);
+  fill: var(--eds-accent);
   stroke: #ffffff;
   stroke-width: 3;
   animation-name: push;
@@ -164,21 +164,21 @@ svg {
 }
 .requete rect {
   fill: var(--eds-carte);
-  stroke: var(--eds-action);
+  stroke: var(--eds-accent);
   stroke-width: 2;
 }
 .requete text {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 20px;
   font-weight: 600;
-  fill: var(--eds-action);
+  fill: var(--eds-accent);
 }
 .lot {
   animation-name: lot;
   animation-duration: var(--cycle-pull);
 }
 .lot circle {
-  fill: var(--eds-action);
+  fill: var(--eds-accent);
   stroke: #ffffff;
   stroke-width: 3;
 }
