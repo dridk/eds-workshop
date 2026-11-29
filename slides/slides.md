@@ -145,3 +145,9 @@ src: ./pages/02-transformation.md
 ---
 src: ./pages/04-methodologie.md
 ---
+
+---
+layout: merci
+---
+
+# Merci
