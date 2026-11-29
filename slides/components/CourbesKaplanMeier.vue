@@ -1,6 +1,6 @@
 <!--
-  Deux courbes de Kaplan-Meier fictives (groupe A, groupe B), avec censures
-  et nombre de sujets à risque. Les marches suivent exp(-λt) à des temps pseudo-aléatoires fixes.
+  Deux courbes de Kaplan-Meier fictives (groupe A, groupe B), avec censures.
+  Les marches suivent exp(-λt) à des temps pseudo-aléatoires fixes.
 -->
 <script setup lang="ts">
 const gauche = 150
@@ -30,16 +30,15 @@ function marches(lambda: number, graine: number) {
 }
 
 const groupes = [
-  { nom: 'Groupe A', classe: 'a', ...marches(0.018, 42), risque: [9000, 7020, 5410, 4130, 3090, 2260] },
-  { nom: 'Groupe B', classe: 'b', ...marches(0.035, 7), risque: [6000, 3820, 2390, 1480, 900, 540] },
+  { nom: 'Groupe A', classe: 'a', ...marches(0.018, 42) },
+  { nom: 'Groupe B', classe: 'b', ...marches(0.035, 7) },
 ]
 const mois = [0, 12, 24, 36, 48, 60]
 const pourcents = [0, 0.25, 0.5, 0.75, 1]
-const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/ /g, ' ')
 </script>
 
 <template>
-  <svg class="courbes-km" viewBox="0 0 1040 650" width="1040" height="650">
+  <svg class="courbes-km" viewBox="0 0 1040 530" width="1040" height="530">
     <g v-for="p in pourcents" :key="p">
       <line :x1="gauche" :y1="y(p)" :x2="droite" :y2="y(p)" class="grille" />
       <text :x="gauche - 16" :y="y(p) + 8" class="graduation fin">{{ p * 100 }} %</text>
@@ -56,12 +55,6 @@ const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/ /g, ' ')
     </g>
     <text :x="droite - 8" :y="y(0.34) - 22" class="nom a">Groupe A</text>
     <text :x="droite - 8" :y="y(0.12) - 22" class="nom b">Groupe B</text>
-
-    <text :x="gauche" :y="bas + 136" class="libelle-risque">Sujets à risque</text>
-    <g v-for="(g, j) in groupes" :key="`r-${g.nom}`">
-      <text :x="gauche - 80" :y="bas + 176 + j * 38" :class="['graduation', 'fin', 'nom-court', g.classe]">{{ g.classe.toUpperCase() }}</text>
-      <text v-for="(n, i) in g.risque" :key="i" :x="x(mois[i])" :y="bas + 176 + j * 38" class="graduation">{{ nombre(n) }}</text>
-    </g>
   </svg>
 </template>
 
@@ -101,13 +94,6 @@ const nombre = (n: number) => n.toLocaleString('fr-FR').replace(/ /g, ' ')
   font-weight: 800;
   text-anchor: end;
 }
-.nom.a, .nom-court.a { fill: var(--km-a); font-weight: 800; }
-.nom.b, .nom-court.b { fill: var(--km-b); font-weight: 800; }
-.libelle-risque {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  fill: var(--eds-gris);
-}
+.nom.a { fill: var(--km-a); font-weight: 800; }
+.nom.b { fill: var(--km-b); font-weight: 800; }
 </style>

@@ -7,6 +7,7 @@
   --eds-titre: #000000;
   --eds-prune: #63003c;
   --eds-prune-fonce: #4d002f;
+  --eds-code-fond: #1e293b;
   --eds-accent: #b51227;
   --eds-violet: #967dab;
   --eds-violet-clair: #cbbdd6;
@@ -187,7 +188,7 @@
   margin: 0;
   padding: 36px 40px;
   border-radius: var(--eds-rayon);
-  background: var(--eds-prune);
+  background: var(--eds-code-fond);
   color: #ffffff;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 28px;
@@ -1232,6 +1233,62 @@
   gap: 4px;
 }
 
+/* Risque relatif */
+.risque-relatif {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.tableau-rr {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 30px;
+}
+.tableau-rr th,
+.tableau-rr td {
+  padding: 14px 24px;
+  border: 1px solid var(--eds-bordure);
+  background: var(--eds-carte);
+  text-align: left;
+}
+.tableau-rr th {
+  font-weight: 700;
+  color: var(--eds-titre);
+}
+.tableau-rr thead th:first-child {
+  border: none;
+  background: none;
+}
+.tableau-rr i {
+  font-family: 'KaTeX_Math', serif;
+}
+.slidev-layout .formule-rr {
+  margin-top: 40px;
+  font-size: 30px;
+  color: var(--eds-titre);
+}
+.rr-lecture {
+  margin-top: 0;
+  gap: 28px;
+}
+.rr-lecture .metier-ligne {
+  grid-template-columns: 200px 1fr;
+}
+.hr-lecture {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  font-size: 28px;
+  color: var(--eds-gris);
+}
+.hr-lecture b {
+  display: inline-block;
+  width: 150px;
+  color: var(--eds-titre);
+}
+
 /* Modèle prédictif */
 .tableau-ml {
   margin-top: 40px;
@@ -1421,4 +1478,22 @@
 }
 .slidev-layout .parcours-bloc li::marker {
   color: var(--eds-violet);
+}
+
+/* Références */
+.references {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  font-size: 32px;
+}
+.slidev-layout .references p:not(.libelle) {
+  margin: 0 0 6px;
+  color: var(--eds-texte);
+}
+.slidev-layout .references a {
+  color: var(--eds-accent);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
 }

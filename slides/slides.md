@@ -147,6 +147,30 @@ src: ./pages/04-methodologie.md
 ---
 
 ---
+surtitre: Conclusion
+---
+
+# Références
+
+<div class="references">
+  <div>
+    <p class="libelle">Aspects réglementaires des EDS</p>
+    <p>GIRCI Île-de-France, webinaire juridique : constitution d’un EDS (2023)</p>
+    <a href="https://girci-idf.fr/wp-content/uploads/2023/10/20230704_Webinaire-Juridique_Constitution-d_un-EDS.pdf" target="_blank">girci-idf.fr/…/20230704_Webinaire-Juridique_Constitution-d_un-EDS.pdf</a>
+  </div>
+  <div>
+    <p class="libelle">Check-list de conformité EDS</p>
+    <p>CNIL, check-list de conformité au référentiel EDS</p>
+    <a href="https://www.cnil.fr/sites/cnil/files/atoms/files/check-list_de_conformite_referentiel-donnes-sante.pdf" target="_blank">cnil.fr/…/check-list_de_conformite_referentiel-donnes-sante.pdf</a>
+  </div>
+  <div>
+    <p class="libelle">OMOP en français</p>
+    <p>Health Data Hub, documentation du SNDS</p>
+    <a href="https://documentation-snds.health-data-hub.fr/omop/" target="_blank">documentation-snds.health-data-hub.fr/omop</a>
+  </div>
+</div>
+
+---
 layout: merci
 ---
 

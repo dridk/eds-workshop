@@ -122,21 +122,59 @@ surtitre: Exploitation · Analytique
   <DiagrammeFlux />
 </div>
 
-<p class="note-bas">Données fictives.</p>
-
 ---
 surtitre: Exploitation · Analytique
 clicks: 3
 ---
 
-# Les méthodes statistiques
+# Le risque relatif
+
+On compare la **fréquence de l’événement** chez les patients **exposés** et **non exposés**.
+
+<div class="risque-relatif">
+  <div>
+    <p class="libelle">Tableau de contingence</p>
+    <table class="tableau-rr">
+      <thead>
+        <tr><th></th><th>IRC</th><th>Pas d’IRC</th><th>Total</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Exposés</th><td><i>a</i> = 60</td><td><i>b</i> = 940</td><td>1 000</td></tr>
+        <tr><th>Non exposés</th><td><i>c</i> = 120</td><td><i>d</i> = 880</td><td>1 000</td></tr>
+      </tbody>
+    </table>
+    <div class="formule-rr">
+
+$$
+RR = \frac{a \,/\, (a+b)}{c \,/\, (c+d)} = \frac{60 \,/\, 1000}{120 \,/\, 1000} = 0{,}5
+$$
+
+  </div>
+  </div>
+  <div>
+    <p class="libelle">Interprétation</p>
+    <div class="metiers rr-lecture">
+      <div class="metier-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="metier">RR = 1</span><span>Même risque dans les deux groupes : pas d’association.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="metier">RR &gt; 1</span><span>Les exposés ont plus d’événements : facteur de risque.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 3].includes($clicks) }"><span class="metier">RR &lt; 1</span><span>Les exposés ont moins d’événements : facteur protecteur.</span></div>
+    </div>
+  </div>
+</div>
+
+<p class="note-bas">Exposition : un traitement ; événement : IRC à 5 ans.</p>
+
+---
+surtitre: Exploitation · Analytique
+clicks: 2
+---
+
+# Comparer des vitesses de survenue
 
 <div class="survie">
   <CourbesKaplanMeier />
   <div class="metiers survie-methodes">
-    <div class="metier-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="metier">Kaplan-Meier</span><span>Estime la probabilité de rester sans événement au cours du temps, en tenant compte des censures.</span></div>
-    <div class="metier-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="metier">Log-rank</span><span>Compare les deux courbes.<br><b>p &lt; 0,001</b></span></div>
-    <div class="metier-ligne" :class="{ estompe: ![0, 3].includes($clicks) }"><span class="metier">Modèle de Cox</span><span>Estime un <i>hazard ratio</i>, ajusté sur les facteurs de confusion.<br><b>HR = 0,55 [0,50–0,61]</b></span></div>
+    <div class="metier-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="metier">Kaplan-Meier</span><span>Estime la probabilité de rester sans événement au cours du temps.</span></div>
+    <div class="metier-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="metier">Modèle de Cox</span><span>Estime un <i>hazard ratio</i>.<span class="hr-lecture"><span><b>HR = 1</b> même rythme</span><span><b>HR &gt; 1</b> plus vite dans A</span><span><b>HR &lt; 1</b> moins vite dans A</span></span></span></div>
   </div>
 </div>
 
