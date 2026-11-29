@@ -1365,3 +1365,9 @@
 .conclusion strong {
   font-weight: 800;
 }
+
+/* Export PDF : Slidev rend l'état final des clics ; on annule l'estompage
+   de mise en avant pour que tout le contenu reste lisible. */
+.print-slide-container .estompe {
+  opacity: 1 !important;
+}
