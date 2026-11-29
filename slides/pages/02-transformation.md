@@ -8,6 +8,24 @@ layout: cover
 
 ---
 surtitre: ETL
+clicks: 7
+---
+
+# Pourquoi ne pas interroger directement les bases sources ?
+
+<div class="metiers limites">
+  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 1 }"><span class="metier">Performances</span><span>Bases conçues pour le soin, pas pour une analyse qui extrait des millions de lignes.</span></div>
+  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 2 }"><span class="metier">Données hétérogènes</span><span>Pas de cohérence globale pour requêter plusieurs sources en même temps.</span></div>
+  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 3 }"><span class="metier">Absence d’historique</span><span>Les flux en temps réel ne permettent pas de récupérer le passé.</span></div>
+  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 4 }"><span class="metier">Qualité variable</span><span>Saisies incomplètes, non corrigées.</span></div>
+  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 5 }"><span class="metier">Données de production</span><span>Faire planter une base de production est dangereux.</span></div>
+  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 6 }"><span class="metier">Pas de standardisation</span><span>Il faut un standard international (OMOP) pour échanger entre centres.</span></div>
+</div>
+
+<p v-click="7" class="conclusion">Solution : copier, nettoyer et standardiser les données de santé dans un entrepôt.</p>
+
+---
+surtitre: ETL
 clicks: 5
 ---
 
@@ -201,10 +219,84 @@ surtitre: ETL · Transformation
 
 ---
 surtitre: ETL · Transformation
+---
+
+# À vous !
+
+Essayer de **pseudonymiser** un compte rendu avec le package **unpii**.
+
+<pre class="bloc-code grand"><span class="c-cle">import</span> unpii
+<span> </span>
+text = <span class="c-cle">"Dr Martin au 06 12 34 56 78, email: martin@chu-brest.fr"</span>
+<span> </span>
+<span class="c-sec"># Pseudonymiser avec des balises (par défaut)</span>
+unpii.anonymize(text)</pre>
+
+<p class="note-bas">Dépôt : <a href="https://github.com/dridk/unpii" target="_blank">github.com/dridk/unpii</a></p>
+
+---
+surtitre: ETL · Transformation
+---
+
+# Comment faire ?
+
+Détecter dans les textes suivants si le **patient** a fait une **épilepsie**.
+
+<div class="metiers">
+  <span>« Mr Dupond, 22 ans, hospitalisé pour épilepsie. »</span>
+  <span>« Mr Richard n’a pas eu d’épilepsie. »</span>
+  <span>« Mr Alfred déclare que son père avait de l’épilepsie. »</span>
+  <span>« Mr Foldy déclare avoir rêvé faire une épilepsie sur le dos d’une autruche. »</span>
+</div>
+
+---
+surtitre: ETL · Transformation
 clicks: 7
 ---
 
-# Polars et DuckDB
+# Utilisation des modèles de langage
+
+<div class="deux-colonnes exercice llm-code llm-resultat">
+<pre class="bloc-code"><span class="ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="c-cle">from</span> pydantic <span class="c-cle">import</span> BaseModel, Field</span>
+<span> </span>
+<span class="ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="c-cle">class</span> Maladie(BaseModel):</span>
+<span class="ligne" :class="{ estompe: ![0, 2].includes($clicks) }">    <span class="c-sec">"""Une maladie et son contexte"""</span></span>
+<span class="ligne" :class="{ estompe: ![0, 3].includes($clicks) }">    nom: str = Field(description=<span class="c-cle">"Nom de la maladie"</span>)</span>
+<span class="ligne" :class="{ estompe: ![0, 3].includes($clicks) }">    negation: bool = Field(description=<span class="c-cle">"Vrai si niée"</span>)</span>
+<span class="ligne" :class="{ estompe: ![0, 3].includes($clicks) }">    famille: bool = Field(description=<span class="c-cle">"Vrai si chez un proche"</span>)</span>
+<span> </span>
+<span class="ligne" :class="{ estompe: ![0, 4].includes($clicks) }">text = <span class="c-cle">"""J’ai vu en consultation Mr Claude pour une</span></span>
+<span class="ligne" :class="{ estompe: ![0, 4].includes($clicks) }"><span class="c-cle">endocardite compliquée d’une septicémie. Ce patient</span></span>
+<span class="ligne" :class="{ estompe: ![0, 4].includes($clicks) }"><span class="c-cle">n’a pas de diabète ni d’hypertension artérielle.</span></span>
+<span class="ligne" :class="{ estompe: ![0, 4].includes($clicks) }"><span class="c-cle">Son père a eu un infarctus du myocarde."""</span></span>
+<span> </span>
+<span class="ligne" :class="{ estompe: ![0, 5].includes($clicks) }"><span class="c-sec"># Prompt « chaîne de pensée »</span></span>
+<span class="ligne" :class="{ estompe: ![0, 5].includes($clicks) }">model = dspy.ChainOfThought(MaladieSignature)</span>
+<span> </span>
+<span class="ligne" :class="{ estompe: ![0, 6].includes($clicks) }"><span class="c-sec"># Extraction des maladies</span></span>
+<span class="ligne" :class="{ estompe: ![0, 6].includes($clicks) }">maladies = model(text=text).maladies</span></pre>
+<pre v-click="7" class="bloc-code">{<span class="c-cle">"nom"</span>: "endocardite",
+ <span class="c-cle">"negation"</span>: false, <span class="c-cle">"famille"</span>: false}
+<span> </span>
+{<span class="c-cle">"nom"</span>: "septicémie",
+ <span class="c-cle">"negation"</span>: false, <span class="c-cle">"famille"</span>: false}
+<span> </span>
+{<span class="c-cle">"nom"</span>: "diabète",
+ <span class="c-cle">"negation"</span>: true, <span class="c-cle">"famille"</span>: false}
+<span> </span>
+{<span class="c-cle">"nom"</span>: "hypertension artérielle",
+ <span class="c-cle">"negation"</span>: true, <span class="c-cle">"famille"</span>: false}
+<span> </span>
+{<span class="c-cle">"nom"</span>: "infarctus du myocarde",
+ <span class="c-cle">"negation"</span>: false, <span class="c-cle">"famille"</span>: true}</pre>
+</div>
+
+---
+surtitre: ETL · Transformation
+clicks: 7
+---
+
+# <img class="titre-logo titre-logo-seul" src="/logos/polars.svg" alt="Polars" /> et <img class="titre-logo" src="/logos/duckdb.svg" alt="DuckDB" />
 
 <div class="deux-colonnes outils">
   <div class="outil" :class="{ estompe: $clicks >= 6 }">
@@ -295,6 +387,38 @@ df = duckdb.sql(<span class="c-cle">f"""</span>
 <p class="note-bas">Source : <a href="https://www.data.gouv.fr/datasets/agregation-des-fichiers-des-personnes-decedees" target="_blank">data.gouv.fr · Agrégation des fichiers des personnes décédées</a></p>
 
 ---
+surtitre: ETL · Format de stockage
+clicks: 2
+---
+
+# Le partitionnement
+
+À partir de la table des **décès**, partitionner les données **par année** de décès.
+
+<pre class="bloc-code exercice-url">url = <span class="c-cle">"https://data-pipeline-open.s3.sbg.io.cloud.ovh.net/deces/deces.parquet"</span></pre>
+
+<div class="deux-colonnes outils exercice">
+  <div v-click="1" class="outil">
+    <p class="libelle">Arborescence attendue</p>
+<pre class="bloc-code">deces/
+├── <span class="c-cle">annee=1970/</span>
+│   └── data_0.parquet
+├── <span class="c-cle">annee=1971/</span>
+│   └── data_0.parquet
+├── <span class="c-sec">…</span>
+└── <span class="c-cle">annee=2025/</span>
+    └── data_0.parquet</pre>
+  </div>
+  <div v-click="2" class="outil">
+    <img class="outil-logo" src="/logos/duckdb.svg" alt="DuckDB" />
+<pre class="bloc-code"><span class="c-sec"># Lire toutes les partitions d’un coup</span>
+duckdb.sql(<span class="c-cle">"""</span>
+<span class="c-cle">    SELECT * FROM 'deces/*/*.parquet'</span>
+<span class="c-cle">"""</span>)</pre>
+  </div>
+</div>
+
+---
 surtitre: ETL · Schéma
 ---
 
@@ -380,12 +504,9 @@ Dans le fichier **omop.sqlite**, combien de **femmes** ont une **anémie** ?
 <span class="c-cle">FROM</span> condition_occurrence co
 <span class="c-cle">JOIN</span> person p <span class="c-cle">ON</span> p.person_id = co.person_id
 <span class="c-cle">JOIN</span> concept c <span class="c-cle">ON</span> c.concept_id = co.condition_concept_id
-<span class="c-sec">-- Anémie (SNOMED)</span>
 <span class="c-cle">WHERE</span> c.vocabulary_id = <span class="c-cle">'SNOMED'</span>
-  <span class="c-cle">AND</span> c.concept_code = <span class="c-cle">'271737000'</span>
-<span class="c-sec">  -- Femme</span>
-  <span class="c-cle">AND</span> p.gender_concept_id = <span class="c-cle">8532</span>
-<span class="c-sec">-- Réponse : 28</span></pre>
+  <span class="c-cle">AND</span> c.concept_code = <span class="c-cle">'271737000'</span>   <span class="c-sec">-- Anémie (concept_id 439777)</span>
+  <span class="c-cle">AND</span> p.gender_concept_id = <span class="c-cle">8532</span>     <span class="c-sec">-- Femme</span></pre>
 </div>
 
 ---
@@ -449,16 +570,18 @@ surtitre: ETL · Lineage
 
 # À vous !
 
-À partir des **données synthétiques hospitalières**, générer un **lineage** en utilisant **Dagster**, **DuckDB** et **Polars**.
+À partir des **données synthétiques hospitalières**, générer un **lineage** en utilisant **Dagster**, **DuckDB** et **Polars**. Créer un asset pour les **patients** (`patient.parquet`) et un pour les **diagnostics** (`diagnostic.parquet`).
 
 <pre class="bloc-code exercice"><span class="c-sec"># Créer le projet Dagster</span>
 uvx create-dagster@latest project eds
 cd eds
 source .venv/bin/activate
 <span class="c-sec"># Ajouter les dépendances</span>
-uv add polars duckdb
+uv add polars duckdb pyarrow
 <span class="c-sec"># Lancer l’interface web</span>
 dg dev</pre>
+
+<p class="note-bas">Dépôt : <a href="https://github.com/dridk/eds-workshop" target="_blank">github.com/dridk/eds-workshop</a></p>
 
 <!--
 TODO : diapo pas finie.

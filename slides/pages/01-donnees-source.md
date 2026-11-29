@@ -184,18 +184,16 @@ Les **actes** réalisés pendant un séjour sont codés par le DIM.
 
 ---
 surtitre: Données source
-clicks: 7
 ---
 
-# Pourquoi ne pas interroger directement les bases sources ?
+# Le Serveur Multi-Terminologies (SMT)
 
-<div class="metiers limites">
-  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 1 }"><span class="metier">Performances</span><span>Bases conçues pour le soin, pas pour une analyse qui extrait des millions de lignes.</span></div>
-  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 2 }"><span class="metier">Données hétérogènes</span><span>Pas de cohérence globale pour requêter plusieurs sources en même temps.</span></div>
-  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 3 }"><span class="metier">Absence d’historique</span><span>Les flux en temps réel ne permettent pas de récupérer le passé.</span></div>
-  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 4 }"><span class="metier">Qualité variable</span><span>Saisies incomplètes, non corrigées.</span></div>
-  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 5 }"><span class="metier">Données de production</span><span>Faire planter une base de production est dangereux.</span></div>
-  <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 6 && $clicks !== 6 }"><span class="metier">Pas de standardisation</span><span>Il faut un standard international (OMOP) pour échanger entre centres.</span></div>
+L’Agence du Numérique en Santé met à disposition les **terminologies de santé** sur un serveur unique.
+
+<div class="metiers">
+  <div class="metier-ligne"><span class="metier">OWL</span><span>Fichiers ontologiques téléchargeables.</span></div>
+  <div class="metier-ligne"><span class="metier">API REST</span><span>Accès programmatique aux concepts et à leurs relations.</span></div>
+  <div class="metier-ligne"><span class="metier">SPARQL</span><span>Interrogation directe du graphe de connaissances.</span></div>
 </div>
 
-<p v-click="7" class="conclusion">Solution : copier, nettoyer et standardiser les données de santé dans un entrepôt.</p>
+<p class="note-bas">Explorer le SMT : <a href="https://smt.esante.gouv.fr/" target="_blank">smt.esante.gouv.fr</a></p>
