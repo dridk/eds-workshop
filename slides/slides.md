@@ -65,6 +65,8 @@ surtitre: Introduction
 
 Apprendre à **construire** et **exploiter** un entrepôt de données de santé (EDS).
 
+[https://github.com/dridk/eds-workshop](https://github.com/dridk/eds-workshop)
+
 <div class="blocs-journee">
   <Carte titre="Introduction">
     Définition et réglementation.
