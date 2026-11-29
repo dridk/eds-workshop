@@ -4,8 +4,11 @@ node_modules/
 # Build Slidev
 dist/
 
+eds/
 eds/src/hospital
 eds/src/datalake
+eds/src/omop
+eds/src/eds/
 
 .vite-inspect/
 .remote-assets/
