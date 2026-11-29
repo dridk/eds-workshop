@@ -3,6 +3,10 @@ node_modules/
 
 # Build Slidev
 dist/
+
+eds/src/hospital
+eds/src/datalake
+
 .vite-inspect/
 .remote-assets/
 components.d.ts
