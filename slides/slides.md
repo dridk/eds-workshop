@@ -22,7 +22,7 @@ surtitre: Workshop
 # Entrepôt de données de santé
 
 <p class="auteur">Dr Sacha SCHUTZ</p>
-<p class="date">2 décembre 2026</p>
+<p class="date">1 décembre 2026</p>
 
 ---
 surtitre: Introduction
