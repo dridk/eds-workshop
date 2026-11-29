@@ -45,6 +45,8 @@ clicks: 4
 
 <p class="conclusion"><b>Attention :</b> seule la constitution de l’EDS est couverte. Chaque projet nécessite sa propre autorisation (MR-004).</p>
 
+<p class="note-bas"><b>MR-004 :</b> méthodologie de référence de la CNIL pour les recherches n’impliquant pas la personne humaine (réutilisation de données déjà collectées), à laquelle on se déclare conforme au lieu de demander une autorisation.</p>
+
 ---
 surtitre: Réglementation · Référentiel CNIL
 clicks: 6
