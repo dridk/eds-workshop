@@ -1497,3 +1497,31 @@
   text-decoration: none;
   border-bottom: 1px solid currentColor;
 }
+
+/* Extraction de concepts avec DSPy */
+.slidev-layout .llm-code pre.bloc-code {
+  padding: 28px 36px;
+  font-size: 24px;
+}
+.llm-usage {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.llm-code .ligne {
+  transition: opacity 0.35s ease;
+}
+.llm-code .ligne.estompe {
+  opacity: 0.25;
+}
+.llm-resultat {
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+}
+.slidev-layout .llm-resultat pre.bloc-code {
+  font-size: 22px;
+}
+.slidev-layout h1 .titre-logo.titre-logo-seul {
+  margin-left: 0;
+}
