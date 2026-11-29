@@ -296,7 +296,7 @@ surtitre: ETL · Transformation
 clicks: 7
 ---
 
-# <img class="titre-logo titre-logo-seul" src="/logos/polars.svg" alt="Polars" /> et <img class="titre-logo" src="/logos/duckdb.svg" alt="DuckDB" />
+# Polars et DuckDB
 
 <div class="deux-colonnes outils">
   <div class="outil" :class="{ estompe: $clicks >= 6 }">
