@@ -249,7 +249,7 @@ Découper une étude en **étapes**, chacune confiée à un **agent LLM** spéci
   <SchemaPrompts />
 </div>
 
-<p class="note-bas">Processus à l’étude au CHRU de Brest, en cours de publication. Inspiré du workflow de Matt Pocock.</p>
+<p class="note-bas">Processus à l’étude au CHRU de Brest, en cours de publication. Inspiré du workflow de <a href="https://github.com/mattpocock" target="_blank">Matt Pocock</a>.</p>
 
 ---
 surtitre: Conclusion
