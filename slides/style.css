@@ -354,6 +354,13 @@
   opacity: 0.25;
 }
 
+.metiers .phrase {
+  transition: opacity 0.35s ease;
+}
+.metiers .phrase.estompe {
+  opacity: 0.25;
+}
+
 .metier {
   font-weight: 800;
   color: var(--eds-titre);
@@ -999,6 +1006,10 @@
 .medaillon > .flux-colonne > .source-ligne:last-child {
   margin-bottom: auto;
 }
+/* Sources écartées en hauteur, flèches obliques convergeant vers l’EDS (delta). */
+.medaillon > .flux-colonne > .source-ligne + .source-ligne {
+  margin-top: auto;
+}
 
 /* Liste simple : une ligne par élément, sans colonne de libellé. */
 .metiers.liste .metier-ligne {
@@ -1513,6 +1524,12 @@
   transition: opacity 0.35s ease;
 }
 .llm-code .ligne.estompe {
+  opacity: 0.25;
+}
+.arrow-code .ligne {
+  transition: opacity 0.35s ease;
+}
+.arrow-code .ligne.estompe {
   opacity: 0.25;
 }
 .llm-resultat {

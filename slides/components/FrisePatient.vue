@@ -8,8 +8,9 @@ import { computed } from 'vue'
 interface Mouvement { unite: string, duree: number }
 interface Sejour { nom: string, nda: string, mouvements: Mouvement[] }
 
-const props = withDefaults(defineProps<{ ipp?: string, sejours?: Sejour[], ecart?: number }>(), {
+const props = withDefaults(defineProps<{ ipp?: string, sejours?: Sejour[], ecart?: number, focus?: number }>(), {
   ipp: '4521873',
+  focus: 0,
   ecart: 2,
   sejours: () => [
     {
@@ -34,21 +35,23 @@ const total = (s: Sejour) => s.mouvements.reduce((t, m) => t + m.duree, 0)
 const colonnes = computed(() =>
   ['230px', ...props.sejours.flatMap((s, i) => [...(i > 0 ? [props.ecart] : []), total(s)].map(n => `minmax(0, ${n}fr)`))].join(' '))
 const colonne = (i: number) => 2 + 2 * i
+// Mise en avant d'un niveau (1 patient, 2 séjours, 3 mouvements) ; 0 = tout visible.
+const estompe = (niveau: number) => ({ estompe: props.focus > 0 && props.focus !== niveau })
 const pistes = (s: Sejour) => s.mouvements.map(m => `minmax(0, ${m.duree}fr)`).join(' ')
 </script>
 
 <template>
   <div class="frise" :style="{ gridTemplateColumns: colonnes }">
-    <span class="frise-niveau">Patient</span>
-    <div class="bloc patient"><b>Patient</b><span>IPP {{ ipp }}</span></div>
+    <span class="frise-niveau" :class="estompe(1)">Patient</span>
+    <div class="bloc patient" :class="estompe(1)"><b>Patient</b><span>IPP {{ ipp }}</span></div>
 
-    <span class="frise-niveau">Séjours</span>
-    <div v-for="(s, i) in sejours" :key="`s-${s.nda}`" class="bloc sejour" :style="{ gridColumn: colonne(i) }">
+    <span class="frise-niveau" :class="estompe(2)">Séjours</span>
+    <div v-for="(s, i) in sejours" :key="`s-${s.nda}`" class="bloc sejour" :class="estompe(2)" :style="{ gridColumn: colonne(i) }">
       <b>{{ s.nom }}</b><span>IEP {{ s.nda }}</span>
     </div>
 
-    <span class="frise-niveau">Mouvements</span>
-    <div v-for="(s, i) in sejours" :key="`m-${s.nda}`" class="groupe" :style="{ gridColumn: colonne(i), gridTemplateColumns: pistes(s) }">
+    <span class="frise-niveau" :class="estompe(3)">Mouvements</span>
+    <div v-for="(s, i) in sejours" :key="`m-${s.nda}`" class="groupe" :class="estompe(3)" :style="{ gridColumn: colonne(i), gridTemplateColumns: pistes(s) }">
       <div v-for="(m, j) in s.mouvements" :key="j" class="bloc mouvement">{{ m.unite }}</div>
     </div>
 
@@ -62,6 +65,14 @@ const pistes = (s: Sejour) => s.mouvements.map(m => `minmax(0, ${m.duree}fr)`).j
   column-gap: 8px;
   row-gap: 18px;
   align-items: stretch;
+}
+.frise-niveau,
+.bloc,
+.groupe {
+  transition: opacity 0.35s ease;
+}
+.estompe {
+  opacity: 0.25;
 }
 .frise-niveau {
   grid-column: 1;

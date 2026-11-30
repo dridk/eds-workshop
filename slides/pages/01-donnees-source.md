@@ -78,6 +78,7 @@ L|1|||8</pre>
 
 ---
 surtitre: Données source
+clicks: 3
 ---
 
 # Patient, séjour, mouvement
@@ -85,12 +86,12 @@ surtitre: Données source
 Trois notions présentes à l’identique dans tous les logiciels.
 
 <div class="metiers niveaux">
-  <div class="metier-ligne"><span class="metier">Patient</span><span>Un patient à l’hôpital est identifié par son <b>IPP</b>.</span></div>
-  <div class="metier-ligne"><span class="metier">Séjour</span><span>Une venue à l’hôpital est identifiée par son <b>IEP</b>.</span></div>
-  <div class="metier-ligne"><span class="metier">Mouvement</span><span>Un passage dans une unité lors d’un séjour <b> UF </b>.</span></div>
+  <div class="metier-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="metier">Patient</span><span>Un patient à l’hôpital est identifié par son <b>IPP</b>.</span></div>
+  <div class="metier-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="metier">Séjour</span><span>Une venue à l’hôpital est identifiée par son <b>IEP</b>.</span></div>
+  <div class="metier-ligne" :class="{ estompe: ![0, 3].includes($clicks) }"><span class="metier">Mouvement</span><span>Un passage dans une unité lors d’un séjour <b> UF </b>.</span></div>
 </div>
 
-<FrisePatient />
+<FrisePatient :focus="$clicks" />
 
 <p class="note-bas">IPP : Identifiant Permanent du Patient · IEP : Identifiant d’Épisode Patient</p>
 

@@ -1,6 +1,6 @@
-<!-- Flèche. `sens` : droite (défaut), bas, gauche, haut. -->
+<!-- Flèche. `sens` : droite (défaut), bas, gauche, haut. `angle` (degrés, sens horaire) : rotation libre, prioritaire sur `sens`. -->
 <script setup lang="ts">
-defineProps<{ sens?: 'droite' | 'bas' | 'gauche' | 'haut', taille?: number | string }>()
+defineProps<{ sens?: 'droite' | 'bas' | 'gauche' | 'haut', taille?: number | string, angle?: number }>()
 const rotations = { droite: 0, bas: 90, gauche: 180, haut: 270 }
 </script>
 
@@ -15,7 +15,7 @@ const rotations = { droite: 0, bas: 90, gauche: 180, haut: 270 }
     stroke-width="4"
     stroke-linecap="round"
     stroke-linejoin="round"
-    :style="{ transform: `rotate(${rotations[sens ?? 'droite']}deg)` }"
+    :style="{ transform: `rotate(${angle ?? rotations[sens ?? 'droite']}deg)` }"
   >
     <path d="M8 32h46M38 16l16 16-16 16" />
   </svg>

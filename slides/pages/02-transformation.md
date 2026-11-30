@@ -49,6 +49,7 @@ surtitre: ETL
 
 ---
 surtitre: ETL
+clicks: 7
 ---
 
 # Push ou Pull : avantages et inconvénients
@@ -57,22 +58,22 @@ surtitre: ETL
   <div>
     <p class="libelle">Push : l’EAI est maître</p>
     <div class="metiers">
-      <div class="metier-ligne"><span class="metier pour">Temps réel</span><span>La donnée arrive dès qu’elle est saisie.</span></div>
-      <div class="metier-ligne"><span class="metier contre">Pas d’historique</span><span>Seuls les messages postérieurs au branchement.</span></div>
-      <div class="metier-ligne"><span class="metier contre">Difficile à gérer</span><span>Flux continu, messages perdus, ordre d’arrivée.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 1, 7].includes($clicks) }"><span class="metier pour">Temps réel</span><span>La donnée arrive dès qu’elle est saisie.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 2, 7].includes($clicks) }"><span class="metier contre">Pas d’historique</span><span>Seuls les messages postérieurs au branchement.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 3, 7].includes($clicks) }"><span class="metier contre">Difficile à gérer</span><span>Flux continu, messages perdus, ordre d’arrivée.</span></div>
     </div>
   </div>
   <div>
     <p class="libelle">Pull : l’EDS est maître</p>
     <div class="metiers">
-      <div class="metier-ligne"><span class="metier pour">Historique complet</span><span>Toute la base est accessible, depuis le début.</span></div>
-      <div class="metier-ligne"><span class="metier pour">Facile à gérer</span><span>Une requête SQL, rejouable à volonté.</span></div>
-      <div class="metier-ligne"><span class="metier contre">Différé</span><span>Par lots, souvent la nuit (J-1).</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 4, 7].includes($clicks) }"><span class="metier pour">Historique complet</span><span>Toute la base est accessible, depuis le début.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 5, 7].includes($clicks) }"><span class="metier pour">Facile à gérer</span><span>Une requête SQL, rejouable à volonté.</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 6, 7].includes($clicks) }"><span class="metier contre">Différé</span><span>Par lots, souvent la nuit (J-1).</span></div>
     </div>
   </div>
 </div>
 
-<p v-click class="conclusion">En pratique, la recherche n’a pas besoin du temps réel. Mais les deux méthodes se combinent.</p>
+<p v-click="7" class="conclusion">En pratique, la recherche n’a pas besoin du temps réel. Mais les deux méthodes se combinent.</p>
 
 ---
 surtitre: ETL
@@ -83,8 +84,8 @@ surtitre: ETL
 <div class="medaillon">
   <div class="flux-colonne">
     <p class="libelle">Source</p>
-    <div class="source-ligne"><div class="flux-case source-donnees">BDD<span class="mode">batch</span></div><Fleche taille="64" /></div>
-    <div class="source-ligne"><div class="flux-case source-donnees">EAI<span class="mode">temps réel</span></div><Fleche taille="64" /></div>
+    <div class="source-ligne"><div class="flux-case source-donnees">BDD<span class="mode">batch</span></div><Fleche taille="64" :angle="30" /></div>
+    <div class="source-ligne"><div class="flux-case source-donnees">EAI<span class="mode">temps réel</span></div><Fleche taille="64" :angle="-30" /></div>
   </div>
   <div class="medaillon-eds">
     <p class="libelle">EDS</p>
@@ -120,20 +121,20 @@ surtitre: ETL
 
 ---
 surtitre: ETL · Format de stockage
-clicks: 3
+clicks: 8
 ---
 
 # Le format Parquet <img class="titre-logo" src="/logos/parquet.svg" alt="" />
 
 <div class="deux-colonnes parquet">
   <div class="metiers">
-    <div class="metier-ligne"><span class="metier">Compressé</span><span>5 à 10 fois plus léger qu’un CSV.</span></div>
-    <div class="metier-ligne"><span class="metier">Rapide</span><span>On ne lit que les colonnes utiles.</span></div>
-    <div class="metier-ligne"><span class="metier">Typé</span><span>Le schéma est stocké avec les données.</span></div>
-    <div class="metier-ligne"><span class="metier">Requêtable</span><span>Directement en SQL, sans base de données.</span></div>
-    <div class="metier-ligne"><span class="metier">Standard</span><span>Format ouvert, lu par tous les outils.</span></div>
+    <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 5 && $clicks !== 1 }"><span class="metier">Compressé</span><span>5 à 10 fois plus léger qu’un CSV.</span></div>
+    <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 5 && $clicks !== 2 }"><span class="metier">Rapide</span><span>On ne lit que les colonnes utiles.</span></div>
+    <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 5 && $clicks !== 3 }"><span class="metier">Typé</span><span>Le schéma est stocké avec les données.</span></div>
+    <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 5 && $clicks !== 4 }"><span class="metier">Requêtable</span><span>Directement en SQL, sans base de données.</span></div>
+    <div class="metier-ligne" :class="{ estompe: $clicks >= 1 && $clicks <= 5 && $clicks !== 5 }"><span class="metier">Standard</span><span>Format ouvert, lu par tous les outils.</span></div>
   </div>
-  <SchemaParquet :etape="$clicks" />
+  <SchemaParquet :etape="Math.max(0, $clicks - 5)" />
 </div>
 
 ---
@@ -159,7 +160,7 @@ Mais un fichier Parquet n’a pas les propriétés d’un SGBD classique : ni se
     <p class="libelle">OLAP<sup>2</sup> : base de données <b>A</b>nalytique</p>
     <div class="metiers">
       <div class="metier-ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="metier">Stockage</span><span>Orienté colonne</span></div>
-      <div class="metier-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="metier">Usage</span><span>Optimisé pour l’analyse de millions de lignes</span></div>
+      <div class="metier-ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="metier">Usage</span><span>Optimisé pour des millions de lignes</span></div>
       <div class="metier-ligne" :class="{ estompe: ![0, 3].includes($clicks) }"><span class="metier">Requête</span><span>SELECT</span></div>
       <div class="metier-ligne" :class="{ estompe: ![0, 4].includes($clicks) }"><span class="metier">Exemples</span><span class="bases"><span class="base"><img src="/logos/clickhouse.svg" alt="" />ClickHouse</span><span class="base"><img src="/logos/starrocks.svg" alt="" />StarRocks</span><span class="base"><img src="/logos/doris.svg" alt="" />Doris</span></span></div>
     </div>
@@ -236,6 +237,7 @@ unpii.anonymize(text)</pre>
 
 ---
 surtitre: ETL · Transformation
+clicks: 4
 ---
 
 # Comment faire ?
@@ -243,10 +245,10 @@ surtitre: ETL · Transformation
 Détecter dans les textes suivants si le **patient** a fait une **épilepsie**.
 
 <div class="metiers">
-  <span>« Mr Dupond, 22 ans, hospitalisé pour épilepsie. »</span>
-  <span>« Mr Richard n’a pas eu d’épilepsie. »</span>
-  <span>« Mr Alfred déclare que son père avait de l’épilepsie. »</span>
-  <span>« Mr Foldy déclare avoir rêvé faire une épilepsie sur le dos d’une autruche. »</span>
+  <span class="phrase" :class="{ estompe: ![0, 1].includes($clicks) }">« Mr Dupond, 22 ans, hospitalisé pour épilepsie. »</span>
+  <span class="phrase" :class="{ estompe: ![0, 2].includes($clicks) }">« Mr Richard n’a pas eu d’épilepsie. »</span>
+  <span class="phrase" :class="{ estompe: ![0, 3].includes($clicks) }">« Mr Alfred déclare que son père avait de l’épilepsie. »</span>
+  <span class="phrase" :class="{ estompe: ![0, 4].includes($clicks) }">« Mr Foldy déclare avoir rêvé faire une épilepsie sur le dos d’une autruche. »</span>
 </div>
 
 ---
@@ -333,6 +335,7 @@ clicks: 7
 
 ---
 surtitre: ETL · Transformation
+clicks: 2
 ---
 
 # Apache Arrow : un format commun en mémoire
@@ -347,10 +350,10 @@ surtitre: ETL · Transformation
   <span class="arrow-echange arrow-b">⇅</span>
   <div class="flux-case arrow-parquet">Parquet</div>
 </div>
-<pre class="bloc-code arrow-code"><span class="c-sec"># DuckDB lit directement un DataFrame Polars</span>
-duckdb.sql(<span class="c-cle">"SELECT * FROM df"</span>)
-<span class="c-sec"># et renvoie un DataFrame Polars</span>
-df = duckdb.sql(<span class="c-cle">"SELECT * FROM 'test.parquet'"</span>).pl()</pre>
+<pre class="bloc-code arrow-code"><span class="ligne" :class="{ estompe: ![0, 1].includes($clicks) }"><span class="c-sec"># DuckDB lit directement un DataFrame Polars</span></span>
+<span class="ligne" :class="{ estompe: ![0, 1].includes($clicks) }">duckdb.sql(<span class="c-cle">"SELECT * FROM df"</span>)</span>
+<span class="ligne" :class="{ estompe: ![0, 2].includes($clicks) }"><span class="c-sec"># et renvoie un DataFrame Polars</span></span>
+<span class="ligne" :class="{ estompe: ![0, 2].includes($clicks) }">df = duckdb.sql(<span class="c-cle">"SELECT * FROM 'test.parquet'"</span>).pl()</span></pre>
 </div>
 
 ---
@@ -420,13 +423,14 @@ duckdb.sql(<span class="c-cle">"""</span>
 
 ---
 surtitre: ETL · Schéma
+clicks: 4
 ---
 
 # Le schéma en étoile
 
 Les données sont vues comme un **signal** dans le temps et dans l’espace. Chaque table contient **4 clés de jointure**.
 
-<SchemaEtoile />
+<SchemaEtoile :etape="$clicks" />
 
 ---
 surtitre: ETL · Schéma

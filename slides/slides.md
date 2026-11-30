@@ -173,6 +173,16 @@ surtitre: Conclusion
 </div>
 
 ---
+surtitre: Conclusion
+---
+
+# Mise en pratique
+
+À partir de ce que vous avez appris, construisez un **ETL** sur le **jeu de données synthétique** et essayez de répondre à une **question scientifique**. Pas besoin d’avoir une réponse, mais expliquez la **méthode**.
+
+<p class="note-bas">Dépôt : <a href="https://github.com/dridk/eds-workshop" target="_blank">github.com/dridk/eds-workshop</a></p>
+
+---
 layout: merci
 ---
 
