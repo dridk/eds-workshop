@@ -9,6 +9,7 @@ Workshop sur les entrepôts de données de santé (EDS).
 | Présentation | [eds-workshop.netlify.app](https://eds-workshop.netlify.app/)        |
 | Quiz         | [eds-workshop.netlify.app/eds.html](https://eds-workshop.netlify.app/eds.html) |
 | Dataset      | [Proton Drive](https://drive.proton.me/urls/RFQ40RHCMG#ljrifKBhW7ee) |
+| Dépots quizz | [Deposer vos réponses ici](https://drive.proton.me/urls/Q3X6DY7WVW#pY2mZxjufLX8)
 
 > L'accès à la présentation et au quiz est protégé par un identifiant et un
 > mot de passe, communiqués pendant le workshop.
